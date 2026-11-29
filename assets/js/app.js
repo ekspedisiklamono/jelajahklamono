@@ -846,16 +846,18 @@
   function kartuSaudara(x) {
     var label = L(x.label) || [];
     return '<a class="kartu-saudara" href="' + esc(x.url) + '" target="_blank" rel="noopener" style="--w:' + esc(x.warna || '#2E5536') + '">' +
-      '<span class="ks-kepala"><span class="ks-ikon" aria-hidden="true">' + (IK[x.ikon] || IK.rumah) + '</span><span class="ks-domain">' + esc(domainSitus(x.url)) + '</span></span>' +
+      '<span class="ks-layar"><span class="ks-jendela"><span class="ks-bilah" aria-hidden="true"><i></i><i></i><i></i><span class="ks-url">' + esc(domainSitus(x.url)) + '</span></span>' +
+      '<span class="ks-halaman" aria-hidden="true"><span class="ks-ikon">' + (IK[x.ikon] || IK.rumah) + '</span><span class="ks-baris"><i></i><i></i><i></i></span></span></span></span>' +
       '<span class="ks-isi"><h3>' + esc(x.nama) + '</h3><span class="ks-judul">' + esc(L(x.judul)) + '</span><span class="ks-ringkas">' + esc(L(x.ringkas)) + '</span>' +
-      (label.length ? '<span class="ks-label">' + label.map(function (l) { return '<span class="tag">' + esc(l) + '</span>'; }).join('') + '</span>' : '') + '</span>' +
-      '<span class="ks-kaki">' + (x.oleh ? '<span class="ks-oleh">' + esc(t('saudara.oleh', { o: L(x.oleh) })) + '</span>' : '<span></span>') +
+      (label.length ? '<span class="ks-meta">' + label.map(esc).join(' · ') + '</span>' : '') +
+      (x.oleh ? '<span class="ks-oleh">' + esc(t('saudara.oleh', { o: L(x.oleh) })) + '</span>' : '') +
       '<span class="ks-kunjungi">' + esc(t('saudara.kunjungi')) + IK.luar + '<span class="sr-only"> ' + esc(t('saudara.baruTab')) + '</span></span></span></a>';
   }
   function hSaudara(kelas) {
     if (!SAUDARA.length) return '';
-    return '<section class="bagian bagian-saudara' + (kelas ? ' ' + kelas : '') + '" aria-labelledby="saudara-judul-' + (kelas || 'beranda') + '"><div class="wrap">' +
-      '<div class="kepala-bagian"><div><p class="saudara-label">' + esc(t('saudara.label')) + '</p><h2 id="saudara-judul-' + (kelas || 'beranda') + '">' + esc(t('saudara.judul')) + '</h2><p>' + esc(t('saudara.sub')) + '</p></div></div>' +
+    var id = 'saudara-judul-' + (kelas || 'beranda');
+    return '<section class="bagian bagian-saudara' + (kelas ? ' ' + kelas : '') + '" aria-labelledby="' + id + '"><div class="wrap">' +
+      '<div class="kepala-bagian"><div><h2 id="' + id + '">' + esc(t('saudara.judul')) + '</h2><p>' + esc(t('saudara.sub')) + '</p></div></div>' +
       '<div class="grid-saudara">' + SAUDARA.map(kartuSaudara).join('') + '</div></div></section>';
   }
   function hBeranda() {
