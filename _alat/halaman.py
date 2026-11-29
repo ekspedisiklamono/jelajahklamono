@@ -25,6 +25,7 @@ KISAH = sorted(KLM['artikel'], key=lambda a: a['tanggal'], reverse=True)
 KAMPUNG = {k['id']: k['nama'] for k in KLM['kampung']}
 DISTRIK = {k['id']: k.get('distrik', 'Klamono') for k in KLM['kampung']}
 BUKU = {b['id']: b for b in KLM['buku']}
+SAUDARA = [x for x in KLM.get('situsSaudara', []) if x.get('url')]
 
 e = lambda s: html.escape(str(s or ''), quote=True)
 
@@ -73,6 +74,8 @@ def remah(*langkah):
     return h, j
 
 
+SAUDARA_HTML = ('<p class="hal-kaki-judul hal-kaki-saudara">Situs saudara</p><ul>' + ''.join(
+    f'<li><a href="{html.escape(x["url"])}" rel="noopener">{html.escape(x["nama"])}</a> <span class="hal-redup-kaki">· {html.escape(L(x.get("judul")))}</span></li>' for x in SAUDARA) + '</ul>') if SAUDARA else ''
 NAV = [('/', 'Beranda'), ('/wisata/', 'Wisata'), ('/tanaman/', 'Tanaman obat'), ('/pengetahuan/', 'Pengetahuan'), ('/kisah/', 'Kisah')]
 CSSV = None
 
@@ -122,7 +125,8 @@ def halaman(path, judul, desk, isi, *, gambar_og=None, jenis='article', jsonld='
 <p><a class="tombol" href="/#jelajah">Pesan pengalaman wisata</a></p></div>
 <nav aria-label="Indeks"><p class="hal-kaki-judul">Jelajahi</p><ul>
 <li><a href="/wisata/">Wisata di Klamono</a></li><li><a href="/tanaman/">Tanaman obat Suku Moi</a></li><li><a href="/pengetahuan/">Sejarah &amp; budaya Klamono</a></li>
-<li><a href="/kamus/">Kamus istilah Moi</a></li><li><a href="/kisah/">Kisah &amp; berita</a></li></ul></nav>
+<li><a href="/kamus/">Kamus istilah Moi</a></li><li><a href="/kisah/">Kisah &amp; berita</a></li></ul>
+{SAUDARA_HTML}</nav>
 <div><p class="hal-kaki-judul">Kontak</p><ul>
 <li><a href="mailto:{e(CFG['emailTim'])}">{e(CFG['emailTim'])}</a></li>
 <li><a href="https://www.instagram.com/{e(CFG['instagram'])}/" rel="noopener">Instagram @{e(CFG['instagram'])}</a></li>

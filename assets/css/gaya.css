@@ -1601,3 +1601,47 @@ em { font-style: italic; }
 /* footer: links to the static index pages (published site only) */
 .kaki-indeks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; font-size: .88rem; }
 .kaki-indeks span { font-weight: 700; color: var(--band-ink); margin-right: 4px; }
+
+/* ---------- sister sites (KLM.situsSaudara): other Tim Ekspedisi Patriot websites in Klamono ---------- */
+.bagian-saudara { position: relative; }
+.bagian-saudara.di-tentang { padding-block: 24px 8px; }
+.saudara-label { font-size: .76rem !important; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink) !important; margin: 0 0 8px !important; }
+.grid-saudara { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.kartu-saudara {
+  --w-lembut: color-mix(in srgb, var(--w) 14%, var(--surface));
+  display: grid; grid-template-rows: auto 1fr auto; text-decoration: none; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.kartu-saudara:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--w) 55%, var(--line)); }
+.ks-kepala { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: var(--w-lembut); border-bottom: 1px solid color-mix(in srgb, var(--w) 22%, var(--line)); }
+.ks-ikon { width: 48px; height: 48px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--w); color: #fff; }
+.ks-ikon svg { width: 26px; height: 26px; }
+.ks-domain { font: 600 .82rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink-2); overflow-wrap: anywhere; text-align: right; }
+.ks-isi { display: grid; gap: 6px; align-content: start; padding: 18px 20px 6px; }
+.ks-isi h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.6rem; line-height: 1.05; letter-spacing: -.01em; }
+.ks-judul { font-weight: 700; color: color-mix(in srgb, var(--w) 70%, var(--ink)); }
+.ks-ringkas { color: var(--ink-2); font-size: .94rem; line-height: 1.6; }
+.ks-label { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ks-kaki { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 20px 18px; }
+.ks-oleh { font-size: .8rem; color: var(--ink-2); }
+.ks-kunjungi { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .92rem; color: var(--ink); padding: 8px 14px; border-radius: 999px; background: var(--w-lembut); }
+.ks-kunjungi svg { width: 16px; height: 16px; }
+.kartu-saudara:hover .ks-kunjungi { background: var(--w); color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ks-judul { color: color-mix(in srgb, var(--w) 45%, var(--ink)); } :root:not([data-theme="light"]) .kartu-saudara { --w-lembut: color-mix(in srgb, var(--w) 22%, var(--surface)); } }
+:root[data-theme="dark"] .ks-judul { color: color-mix(in srgb, var(--w) 45%, var(--ink)); }
+:root[data-theme="dark"] .kartu-saudara { --w-lembut: color-mix(in srgb, var(--w) 22%, var(--surface)); }
+
+/* glossary callout and the link on village experience cards */
+.ajakan-saudara { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 12px 16px; border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--w) 30%, var(--line)); background: color-mix(in srgb, var(--w) 9%, var(--surface)); color: var(--ink); text-decoration: none; font-size: .92rem; line-height: 1.5; }
+.ajakan-saudara .ks-ikon { width: 38px; height: 38px; border-radius: 11px; }
+.ajakan-saudara .ks-ikon svg { width: 20px; height: 20px; }
+.ajakan-saudara > span:nth-child(2) { flex: 1; }
+.ajakan-saudara b { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: .85rem; }
+.ajakan-saudara b svg { width: 14px; height: 14px; }
+.ajakan-saudara:hover { border-color: var(--w); }
+@media (max-width: 559px) { .ajakan-saudara { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 6px; } .ajakan-saudara b { grid-column: 2; } }
+.kartu-peta .tautan-saudara { color: color-mix(in srgb, var(--w) 75%, var(--ink)); }
+.kaki-saudara a { display: inline-flex; align-items: center; gap: 4px; }
+.kaki-saudara a svg { width: 13px; height: 13px; }
+.kaki-indeks + .kaki-saudara { margin-top: -14px; }

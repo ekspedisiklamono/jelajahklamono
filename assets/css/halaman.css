@@ -148,3 +148,5 @@ main.hal-utama { flex: 1; padding-top: 18px; padding-bottom: 64px !important; }
 .hal-kaki-judul { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--band-soft); margin-bottom: 10px !important; }
 .hal-hak { grid-column: 1 / -1; font-size: .8rem; color: var(--band-soft); border-top: 1px solid color-mix(in srgb, var(--band-ink) 18%, transparent); padding-top: 18px; }
 @media (max-width: 859px) { .hal-tanaman .hal-foto img, .hal-tanaman .hal-foto .hal-foto-kosong { aspect-ratio: 4 / 3; } }
+.hal-kaki-saudara { margin-top: 22px !important; }
+.hal-redup-kaki { color: var(--band-soft); font-size: .86rem; }

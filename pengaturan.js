@@ -47,6 +47,52 @@ KLM.pengaturan = {
 };
 
 /* ------------------------------------------------------------------
+   SITUS SAUDARA
+   Website lain hasil Tim Ekspedisi Patriot di Klamono. Tampil sebagai kartu
+   di Beranda dan halaman Tentang, serta tautan di kaki halaman.
+   • url      → alamat lengkap, diawali https://
+   • ikon     → 'toko' atau 'buku' (gambar kecil di kartu)
+   • warna    → warna aksen kartu (kode hex)
+   • kampung  → id kampung (lihat KLM.kampung) yang produknya ada di situs itu;
+                kartu wisata kampung tersebut ikut menampilkan tautannya.
+   • kamus    → bila diisi, ajakan ini tampil di halaman Kamus istilah.
+   • Untuk menyembunyikan satu situs, hapus seluruh blok { ... } miliknya.
+   ------------------------------------------------------------------ */
+KLM.situsSaudara = [
+  {
+    id: 'kreasi-klamono',
+    nama: 'Kreasi Klamono',
+    url: 'https://kreasi-klamono.my.id/',
+    ikon: 'toko',
+    warna: '#C2702E',
+    judul: { id: 'Karya dan rasa dari Klamono', en: 'Crafts and flavours from Klamono' },
+    ringkas: {
+      id: 'Etalase UMKM Klamono: kue sagu, kue putar, kerupuk bawang, tenun ikat, rajutan, sampai aksesoris Papua dari Kampung Posa, Wonosari, dan Wariyau. Pesan langsung ke pembuatnya lewat WhatsApp.',
+      en: 'A showcase of Klamono\'s small businesses: sago cakes, kue putar, onion crackers, ikat weaving, knitwear and Papuan accessories from Posa, Wonosari and Wariyau. Order straight from the makers on WhatsApp.'
+    },
+    label: { id: ['9 UMKM', 'Kuliner & kriya', '3 kampung'], en: ['9 makers', 'Food & crafts', '3 villages'] },
+    oleh: { id: 'Kreasi Klamono bersama Tim Ekspedisi Patriot 17 UB', en: 'Kreasi Klamono with Tim Ekspedisi Patriot 17 UB' },
+    kampung: ['posa', 'wariyau'],
+    ajakanKampung: { id: 'Oleh-oleh kampung ini di Kreasi Klamono', en: 'Local products on Kreasi Klamono' }
+  },
+  {
+    id: 'laga-mala',
+    nama: 'Laga Mala',
+    url: 'https://lagamala.com/',
+    ikon: 'buku',
+    warna: '#2F6F8F',
+    judul: { id: 'Penguatan literasi berbasis kearifan lokal', en: 'Literacy rooted in local wisdom' },
+    ringkas: {
+      id: 'Ruang belajar membaca untuk anak-anak Klamono yang menjembatani bahasa Moi dan bahasa Indonesia: dari huruf dan bunyi, kosakata Indonesia–Moi, sampai cerita lokal Klamono.',
+      en: 'A reading space for Klamono\'s children that bridges the Moi language and Indonesian: from letters and sounds and Indonesian–Moi vocabulary to local Klamono stories.'
+    },
+    label: { id: ['Literasi anak', 'Indonesia–Moi', '4 level belajar'], en: ['Children\'s literacy', 'Indonesian–Moi', '4 learning levels'] },
+    oleh: { id: 'Tim Ekspedisi Patriot', en: 'Tim Ekspedisi Patriot' },
+    kamus: { id: 'Ingin belajar lebih banyak kosakata Indonesia–Moi? Kunjungi Laga Mala, ruang belajar membaca untuk anak-anak Klamono.', en: 'Want to learn more Indonesian–Moi words? Visit Laga Mala, a reading space for Klamono\'s children (in Indonesian).' }
+  }
+];
+
+/* ------------------------------------------------------------------
 /* ------------------------------------------------------------------
    KAMPUNG & KONTAK KOORDINATOR
    • Setiap pengalaman terhubung ke satu kampung. Isi kontak SEKALI di sini,

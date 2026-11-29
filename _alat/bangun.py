@@ -95,14 +95,23 @@ open(R + '/robots.txt', 'w').write('User-agent: *\nAllow: /\n\nSitemap: ' + URL 
 # one static page per plant, chapter, experience and story, plus sitemap.xml
 subprocess.run(['python3', os.path.join(R, '_alat', 'halaman.py')], check=True)
 os.makedirs(R + '/_pratinjau', exist_ok=True)
-art = f'''<title>Klamono</title>
+art = f'''<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klamono</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 {FONTS}
 <link rel="stylesheet" href="assets/css/leaflet-inti.css">
 <link rel="stylesheet" href="assets/css/gaya.css">
+</head>
+<body>
 {BODY}
 {LEAFLET_JS}
 {SCRIPTS}
+</body>
+</html>
 '''
 open(R + '/_pratinjau/index.html', 'w').write(art)
 print('ok')

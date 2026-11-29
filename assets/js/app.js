@@ -8,6 +8,7 @@
   var BAB = KLM.bab || [];
   var KAMUS = KLM.kamus || [];
   var BUKU = KLM.buku || [];
+  var SAUDARA = (KLM.situsSaudara || []).filter(function (x) { return x && x.url; });
   var ARTIKEL = (KLM.artikel || []).slice().sort(function (a, b) { return (b.tanggal || '').localeCompare(a.tanggal || ''); });
   var PENGALAMAN = KLM.pengalaman || [];
   var KAMPUNG = (KLM.kampung || []).slice();
@@ -157,6 +158,7 @@
       'tentang.tim': 'Tim peneliti', 'tentang.galeri': 'Galeri', 'tentang.terima': 'Terima kasih', 'terima.label': 'Ucapan dari Tim Ekspedisi Patriot 20 UB', 'terima.judul': 'Terima kasih, ', 'terima.kampung': '{n} kampung tuan rumah', 'terima.barat': 'Barat', 'terima.timur': 'Timur', 'tentang.kontak': 'Hubungi admin',
       'tentang.kontakSub': 'WhatsApp untuk urusan wisata. Email dan Instagram untuk mengirim tulisan dan masukan.', 'kontak.wisataJudul': 'Wisata & pemesanan', 'kontak.wisataIsi': 'Tanya soal wisata, pesan pengalaman, atau atur kunjungan ke kampung.', 'kontak.tulisanJudul': 'Tulisan & masukan', 'kontak.tulisanIsi': 'Kirim tulisan, koreksi isi pustaka, atau masukan untuk website ini.', 'salinEmail': 'Salin alamat', 'tulisEmail': 'Tulis email', 'emailDisalin': 'Alamat email disalin',
       'tentang.pendukung': 'Didukung oleh', 'ketua': 'Ketua tim',
+      'saudara.label': 'Jejaring karya', 'saudara.judul': 'Karya lain dari Klamono', 'saudara.sub': 'Website lain yang dibangun Tim Ekspedisi Patriot bersama warga Klamono. Mampir juga ke sana.', 'saudara.kunjungi': 'Kunjungi situs', 'saudara.oleh': 'Oleh {o}', 'saudara.kaki': 'Situs saudara', 'saudara.baruTab': '(membuka tab baru)',
       'kaki.tentang': 'Jejaring wisata berbasis kampung dan pustaka pengetahuan lokal Suku Moi di Klamono Raya, Papua Barat Daya.',
       'kaki.jelajahi': 'Jelajahi', 'kaki.kontak': 'Kontak admin',
       'kaki.hak': '© 2026 Tim Ekspedisi Patriot 20 Universitas Brawijaya. Pengetahuan lokal di website ini milik masyarakat adat Moi.',
@@ -270,6 +272,7 @@
       'tentang.tim': 'Research team', 'tentang.galeri': 'Gallery', 'tentang.terima': 'Thank you', 'terima.label': 'A note from Tim Ekspedisi Patriot 20 UB', 'terima.judul': 'Thank you, ', 'terima.kampung': '{n} host villages', 'terima.barat': 'West', 'terima.timur': 'East', 'tentang.kontak': 'Contact the admin',
       'tentang.kontakSub': 'WhatsApp for anything about visiting. Email and Instagram for sending writing and feedback.', 'kontak.wisataJudul': 'Trips & bookings', 'kontak.wisataIsi': 'Ask about visiting, book an experience or arrange a village visit.', 'kontak.tulisanJudul': 'Writing & feedback', 'kontak.tulisanIsi': 'Send us writing, corrections to the library or feedback on this website.', 'salinEmail': 'Copy address', 'tulisEmail': 'Write an email', 'emailDisalin': 'Email address copied',
       'tentang.pendukung': 'Supported by', 'ketua': 'Team lead',
+      'saudara.label': 'Sister sites', 'saudara.judul': 'More from Klamono', 'saudara.sub': 'Other websites built by Tim Ekspedisi Patriot together with the people of Klamono. Pay them a visit too.', 'saudara.kunjungi': 'Visit site', 'saudara.oleh': 'By {o}', 'saudara.kaki': 'Sister sites', 'saudara.baruTab': '(opens in a new tab)',
       'kaki.tentang': 'A village-based tourism network and library of Moi local knowledge in Klamono Raya, Southwest Papua.',
       'kaki.jelajahi': 'Explore', 'kaki.kontak': 'Admin contact',
       'kaki.hak': '© 2026 Tim Ekspedisi Patriot 20, Universitas Brawijaya. The local knowledge on this website belongs to the Moi people.',
@@ -342,6 +345,7 @@
   IK.perahu = S24 + '<path d="M2 12.5h20c-2.4 3.4-17.6 3.4-20 0z"/><path d="M15.5 3l-4.2 12"/><path d="M14.8 2.2l2 .7-.8 2.5-2.1-.7z"/><path d="M2.5 20c1.6 0 1.6-1 3.2-1s1.6 1 3.2 1 1.6-1 3.2-1 1.6 1 3.2 1 1.6-1 3.2-1 1.6 1 3.2 1"/></svg>';
   IK.tifa = S24 + '<path d="M7.5 3h9c0 3.2-2.3 5.4-2.3 9s2.3 5.8 2.3 9h-9c0-3.2 2.3-5.4 2.3-9S7.5 6.2 7.5 3z"/><path d="M10.4 8.2h3.2M10.4 15.8h3.2"/></svg>';
   IK.toko = S24 + '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg>';
+  IK.luar = S24 + '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>';
   IK.olahan = S24 + '<path d="M4 11h16v2.5a6.5 6.5 0 01-6.5 6.5h-3A6.5 6.5 0 014 13.5z"/><path d="M2 11h20"/><path d="M9 7.5c0-1.6 1-1.6 1-3.2M13.5 7.5c0-1.6 1-1.6 1-3.2"/></svg>';
   IK.kamera = S24 + '<path d="M3.5 8.5h3.2l1.6-2.2h7.4l1.6 2.2h3.2v11h-17z"/><circle cx="12" cy="13.6" r="3.6"/></svg>';
   IK.instagram = S24 + '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>';
@@ -621,6 +625,7 @@
       (namaIG(CFG.instagram) ? '<a class="ig-kecil" href="' + esc(tautanIG(namaIG(CFG.instagram))) + '" target="_blank" rel="noopener">' + IK.instagram + 'Instagram @' + esc(namaIG(CFG.instagram)) + '</a>' : '') + '</li>' +
       '<li>Distrik Klamono, Kabupaten Sorong, Papua Barat Daya</li></ul></div>' +
       (situsAsli() ? '<nav class="kaki-indeks" aria-label="' + esc(t('kaki.indeks')) + '"><span>' + esc(t('kaki.indeks')) + '</span><a href="/wisata/">' + esc(t('indeks.wisata')) + '</a><a href="/tanaman/">' + esc(t('indeks.tanaman')) + '</a><a href="/pengetahuan/">' + esc(t('indeks.pengetahuan')) + '</a><a href="/kamus/">' + esc(t('indeks.kamus')) + '</a><a href="/kisah/">' + esc(t('indeks.kisah')) + '</a></nav>' : '') +
+      (SAUDARA.length ? '<nav class="kaki-indeks kaki-saudara" aria-label="' + esc(t('saudara.kaki')) + '"><span>' + esc(t('saudara.kaki')) + '</span>' + SAUDARA.map(function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nama) + IK.luar + '<span class="sr-only"> ' + esc(t('saudara.baruTab')) + '</span></a>'; }).join('') + '</nav>' : '') +
       '<p class="hak">' + esc(t('kaki.hak')) + '</p></div>';
     // language banner for visitors whose browser is not Indonesian (once)
     var sp = $('#spanduk');
@@ -836,6 +841,23 @@
     var d = new Date(), awal = new Date(d.getFullYear(), 0, 0);
     return berfoto[Math.floor((d - awal) / 864e5) % berfoto.length];
   }
+  /* sister sites built by other Tim Ekspedisi Patriot teams in Klamono (KLM.situsSaudara in pengaturan.js) */
+  function domainSitus(u) { return String(u).replace(/^https?:\/\//, '').replace(/\/$/, ''); }
+  function kartuSaudara(x) {
+    var label = L(x.label) || [];
+    return '<a class="kartu-saudara" href="' + esc(x.url) + '" target="_blank" rel="noopener" style="--w:' + esc(x.warna || '#2E5536') + '">' +
+      '<span class="ks-kepala"><span class="ks-ikon" aria-hidden="true">' + (IK[x.ikon] || IK.rumah) + '</span><span class="ks-domain">' + esc(domainSitus(x.url)) + '</span></span>' +
+      '<span class="ks-isi"><h3>' + esc(x.nama) + '</h3><span class="ks-judul">' + esc(L(x.judul)) + '</span><span class="ks-ringkas">' + esc(L(x.ringkas)) + '</span>' +
+      (label.length ? '<span class="ks-label">' + label.map(function (l) { return '<span class="tag">' + esc(l) + '</span>'; }).join('') + '</span>' : '') + '</span>' +
+      '<span class="ks-kaki">' + (x.oleh ? '<span class="ks-oleh">' + esc(t('saudara.oleh', { o: L(x.oleh) })) + '</span>' : '<span></span>') +
+      '<span class="ks-kunjungi">' + esc(t('saudara.kunjungi')) + IK.luar + '<span class="sr-only"> ' + esc(t('saudara.baruTab')) + '</span></span></span></a>';
+  }
+  function hSaudara(kelas) {
+    if (!SAUDARA.length) return '';
+    return '<section class="bagian bagian-saudara' + (kelas ? ' ' + kelas : '') + '" aria-labelledby="saudara-judul-' + (kelas || 'beranda') + '"><div class="wrap">' +
+      '<div class="kepala-bagian"><div><p class="saudara-label">' + esc(t('saudara.label')) + '</p><h2 id="saudara-judul-' + (kelas || 'beranda') + '">' + esc(t('saudara.judul')) + '</h2><p>' + esc(t('saudara.sub')) + '</p></div></div>' +
+      '<div class="grid-saudara">' + SAUDARA.map(kartuSaudara).join('') + '</div></div></section>';
+  }
   function hBeranda() {
     var p = tanamanHariIni();
     return '' +
@@ -858,7 +880,8 @@
       '<a class="tombol halus kecil" href="#kamus" style="justify-self:start">' + esc(t('peng.kamus')) + '</a></div></div>' +
       '<div class="grid-tiga">' + [cariBab('tanah-minyak'), cariBab('ritus-upacara')].filter(Boolean).map(kartuBab).join('') + (ARTIKEL[0] ? kartuArtikel(ARTIKEL[0]) : '') + '</div>' +
       '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="tombol kecil" href="#tanaman">' + esc(t('tab.tanaman')) + '</a><a class="tombol halus kecil" href="#pengetahuan">' + esc(t('tab.pengetahuan')) + '</a><a class="tombol halus kecil" href="#kamus">' + esc(t('tab.kamus')) + '</a><a class="tombol halus kecil" href="#kisah">' + esc(t('tab.kisah')) + '</a><a class="tombol halus kecil" href="#buku">' + esc(t('tab.buku')) + '</a></div>' +
-      '</div></section>';
+      '</div></section>' +
+      hSaudara('');
   }
   function cariBab(id) { for (var i = 0; i < BAB.length; i++) if (BAB[i].id === id) return BAB[i]; return null; }
   function istilahPilihan() {
@@ -1344,7 +1367,10 @@
       '<dl class="fakta"><dt>' + esc(t('kartu.durasi')) + '</dt><dd>' + esc(L(e.durasi)) + '</dd><dt>' + esc(t('kartu.kontak')) + '</dt><dd>' + (waTujuan() ? '<a class="ig-kecil" href="' + esc(tautanWA(t('kontak.tanya', { k: namaKontak(), p: L(e.judul) }))) + '" target="_blank" rel="noopener">' + IK.wa + esc(namaKontak()) + '</a>' : esc(namaKontak())) + '</dd>' +
       (akunIG(e) ? '<dt>Instagram</dt><dd><a class="ig-kecil" href="' + esc(tautanIG(akunIG(e))) + '" target="_blank" rel="noopener">' + IK.instagram + '@' + esc(akunIG(e)) + '</a></dd>' : '') + '</dl>' +
       (catatan ? '<p class="muted" style="font-size:.85rem">' + esc(catatan) + '</p>' : '') +
-      '<a class="tautan-kisah" href="#p-menjelajahi-klamono">' + IK.buku + esc(t('kartu.baca')) + IK.panah + '</a></div>' +
+      '<a class="tautan-kisah" href="#p-menjelajahi-klamono">' + IK.buku + esc(t('kartu.baca')) + IK.panah + '</a>' +
+      SAUDARA.filter(function (x) { return (x.kampung || []).indexOf(e.kampungId) > -1 && x.ajakanKampung; }).map(function (x) {
+        return '<a class="tautan-kisah tautan-saudara" href="' + esc(x.url) + '" target="_blank" rel="noopener" style="--w:' + esc(x.warna || '#2E5536') + '">' + (IK[x.ikon] || IK.rumah) + esc(L(x.ajakanKampung)) + IK.luar + '<span class="sr-only"> ' + esc(t('saudara.baruTab')) + '</span></a>';
+      }).join('') + '</div>' +
       '<div class="aksi">' + (e.event ? tombolEvent(e, 'kecil') : '<a class="tombol kecil" href="#pesan-' + esc(e.id) + '">' + esc(buka ? t('kartu.pesan') : t('kartu.minat')) + '</a>') +
       '</div>';
   }
@@ -1431,6 +1457,9 @@
     return '<section class="bagian" id="kamus" style="padding-top:28px"><div class="kepala-bagian"><div><h2>' + esc(t('peng.kamus')) + '</h2><p>' + esc(t('peng.kamusSub')) + '</p></div></div>' +
       '<div class="alat kamus-alat"><div class="kolom-cari">' + IK.cari + '<input type="search" id="q-kamus" placeholder="' + esc(t('kamus.cari')) + '" aria-label="' + esc(t('kamus.cari')) + '"></div>' +
       '<div class="hitung" id="hitung-kamus" aria-live="polite">' + esc(t('kamus.hitung', { n: KAMUS.length, t: KAMUS.length })) + '</div></div>' +
+      SAUDARA.filter(function (x) { return x.kamus; }).map(function (x) {
+        return '<a class="ajakan-saudara" href="' + esc(x.url) + '" target="_blank" rel="noopener" style="--w:' + esc(x.warna || '#2E5536') + '"><span class="ks-ikon" aria-hidden="true">' + (IK[x.ikon] || IK.rumah) + '</span><span>' + esc(L(x.kamus)) + '</span><b>' + esc(domainSitus(x.url)) + IK.luar + '</b></a>';
+      }).join('') +
       '<nav class="abjad" aria-label="A–Z">' + abjad + '</nav><dl class="kamus">' + kamus + '</dl>' +
       '<div class="kosong" id="kamus-kosong" hidden><b>' + esc(t('kamus.kosong')) + '</b></div></section>';
   }
@@ -1977,6 +2006,7 @@
         '<div class="kontak-tombol"><a class="tombol" href="mailto:' + esc(EMAIL) + '">' + IK.surat + esc(t('tulisEmail')) + '</a><button class="tombol halus" type="button" data-salin="' + esc(EMAIL) + '" data-ok="' + esc(t('emailDisalin')) + '">' + IK.salin + esc(t('salinEmail')) + '</button>' +
         (namaIG(CFG.instagram) ? '<a class="tombol halus" href="' + esc(tautanIG(namaIG(CFG.instagram))) + '" target="_blank" rel="noopener">' + IK.instagram + '@' + esc(namaIG(CFG.instagram)) + '</a>' : '') + '</div></div>' +
       '</div></section>' +
+      '</div>' + hSaudara('di-tentang') + '<div class="wrap">' +
       '<section class="bagian"><div class="kepala-bagian"><h2>' + esc(t('tentang.pendukung')) + '</h2></div><div class="logo-pendukung">' +
       (KLM.pendukung || []).map(function (p) { return '<figure><img src="' + esc(p.logo) + '" alt="" loading="lazy"><figcaption>' + esc(p.nama) + '</figcaption></figure>'; }).join('') + '</div></section></div>';
   }
