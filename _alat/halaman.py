@@ -74,7 +74,7 @@ def remah(*langkah):
     return h, j
 
 
-SAUDARA_HTML = ('<p class="hal-kaki-judul hal-kaki-saudara">Situs saudara</p><ul>' + ''.join(
+SAUDARA_HTML = ('<p class="hal-kaki-judul hal-kaki-saudara">Karya lain dari Klamono</p><ul>' + ''.join(
     f'<li><a href="{html.escape(x["url"])}" rel="noopener">{html.escape(x["nama"])}</a> <span class="hal-redup-kaki">· {html.escape(L(x.get("judul")))}</span></li>' for x in SAUDARA) + '</ul>') if SAUDARA else ''
 NAV = [('/', 'Beranda'), ('/wisata/', 'Wisata'), ('/tanaman/', 'Tanaman obat'), ('/pengetahuan/', 'Pengetahuan'), ('/kisah/', 'Kisah')]
 CSSV = None
