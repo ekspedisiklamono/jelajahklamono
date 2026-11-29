@@ -158,7 +158,7 @@
       'tentang.tim': 'Tim peneliti', 'tentang.galeri': 'Galeri', 'tentang.terima': 'Terima kasih', 'terima.label': 'Ucapan dari Tim Ekspedisi Patriot 20 UB', 'terima.judul': 'Terima kasih, ', 'terima.kampung': '{n} kampung tuan rumah', 'terima.barat': 'Barat', 'terima.timur': 'Timur', 'tentang.kontak': 'Hubungi admin',
       'tentang.kontakSub': 'WhatsApp untuk urusan wisata. Email dan Instagram untuk mengirim tulisan dan masukan.', 'kontak.wisataJudul': 'Wisata & pemesanan', 'kontak.wisataIsi': 'Tanya soal wisata, pesan pengalaman, atau atur kunjungan ke kampung.', 'kontak.tulisanJudul': 'Tulisan & masukan', 'kontak.tulisanIsi': 'Kirim tulisan, koreksi isi pustaka, atau masukan untuk website ini.', 'salinEmail': 'Salin alamat', 'tulisEmail': 'Tulis email', 'emailDisalin': 'Alamat email disalin',
       'tentang.pendukung': 'Didukung oleh', 'ketua': 'Ketua tim',
-      'saudara.label': 'Jejaring karya', 'saudara.judul': 'Karya lain dari Klamono', 'saudara.sub': 'Website lain yang dibangun Tim Ekspedisi Patriot bersama warga Klamono. Mampir juga ke sana.', 'saudara.kunjungi': 'Kunjungi situs', 'saudara.oleh': 'Oleh {o}', 'saudara.kaki': 'Karya lain dari Klamono', 'saudara.baruTab': '(membuka tab baru)',
+      'saudara.label': 'Jejaring karya', 'saudara.judul': 'Karya lain dari Tim Ekspedisi Patriot 2026', 'saudara.sub': 'Website lain yang dibangun Tim Ekspedisi Patriot bersama warga Klamono. Mampir juga ke sana.', 'saudara.kunjungi': 'Kunjungi situs', 'saudara.oleh': 'Oleh {o}', 'saudara.kaki': 'Karya lain dari Tim Ekspedisi Patriot 2026', 'saudara.baruTab': '(membuka tab baru)',
       'kaki.tentang': 'Jejaring wisata berbasis kampung dan pustaka pengetahuan lokal Suku Moi di Klamono Raya, Papua Barat Daya.',
       'kaki.jelajahi': 'Jelajahi', 'kaki.kontak': 'Kontak admin',
       'kaki.hak': '© 2026 Tim Ekspedisi Patriot 20 Universitas Brawijaya. Pengetahuan lokal di website ini milik masyarakat adat Moi.',
@@ -272,7 +272,7 @@
       'tentang.tim': 'Research team', 'tentang.galeri': 'Gallery', 'tentang.terima': 'Thank you', 'terima.label': 'A note from Tim Ekspedisi Patriot 20 UB', 'terima.judul': 'Thank you, ', 'terima.kampung': '{n} host villages', 'terima.barat': 'West', 'terima.timur': 'East', 'tentang.kontak': 'Contact the admin',
       'tentang.kontakSub': 'WhatsApp for anything about visiting. Email and Instagram for sending writing and feedback.', 'kontak.wisataJudul': 'Trips & bookings', 'kontak.wisataIsi': 'Ask about visiting, book an experience or arrange a village visit.', 'kontak.tulisanJudul': 'Writing & feedback', 'kontak.tulisanIsi': 'Send us writing, corrections to the library or feedback on this website.', 'salinEmail': 'Copy address', 'tulisEmail': 'Write an email', 'emailDisalin': 'Email address copied',
       'tentang.pendukung': 'Supported by', 'ketua': 'Team lead',
-      'saudara.label': 'Creative network', 'saudara.judul': 'More from Klamono', 'saudara.sub': 'Other websites built by Tim Ekspedisi Patriot together with the people of Klamono. Pay them a visit too.', 'saudara.kunjungi': 'Visit site', 'saudara.oleh': 'By {o}', 'saudara.kaki': 'More from Klamono', 'saudara.baruTab': '(opens in a new tab)',
+      'saudara.label': 'Creative network', 'saudara.judul': 'More from Tim Ekspedisi Patriot 2026', 'saudara.sub': 'Other websites built by Tim Ekspedisi Patriot together with the people of Klamono. Pay them a visit too.', 'saudara.kunjungi': 'Visit site', 'saudara.oleh': 'By {o}', 'saudara.kaki': 'More from Tim Ekspedisi Patriot 2026', 'saudara.baruTab': '(opens in a new tab)',
       'kaki.tentang': 'A village-based tourism network and library of Moi local knowledge in Klamono Raya, Southwest Papua.',
       'kaki.jelajahi': 'Explore', 'kaki.kontak': 'Admin contact',
       'kaki.hak': '© 2026 Tim Ekspedisi Patriot 20, Universitas Brawijaya. The local knowledge on this website belongs to the Moi people.',
@@ -2008,7 +2008,7 @@
       '</div></section>' +
       '</div>' + hSaudara('di-tentang') + '<div class="wrap">' +
       '<section class="bagian"><div class="kepala-bagian"><h2>' + esc(t('tentang.pendukung')) + '</h2></div><div class="logo-pendukung">' +
-      (KLM.pendukung || []).map(function (p) { return '<figure><img src="' + esc(p.logo) + '" alt="" loading="lazy"><figcaption>' + esc(p.nama) + '</figcaption></figure>'; }).join('') + '</div></section></div>';
+      (KLM.pendukung || []).map(function (p) { return '<figure><img' + (p.logoGelap ? ' class="logo-terang"' : '') + ' src="' + esc(p.logo) + '" alt="" loading="lazy">' + (p.logoGelap ? '<img class="logo-gelap" src="' + esc(p.logoGelap) + '" alt="" loading="lazy">' : '') + '<figcaption>' + esc(p.nama) + '</figcaption></figure>'; }).join('') + '</div></section></div>';
   }
 
   /* thank-you panel: the host villages drawn as one line from west to east, like the river on the map */

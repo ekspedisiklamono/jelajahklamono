@@ -1645,3 +1645,10 @@ em { font-style: italic; }
 .kaki-saudara a { display: inline-flex; align-items: center; gap: 4px; }
 .kaki-saudara a svg { width: 13px; height: 13px; }
 .kaki-indeks + .kaki-saudara { margin-top: -14px; }
+
+/* supporter logos with a separate dark-mode file (logoGelap in pengaturan.js) */
+.logo-pendukung img { width: 120px; max-width: none; height: 72px; flex: none; object-position: center; }
+.logo-pendukung .logo-gelap { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-pendukung .logo-terang { display: none; } :root:not([data-theme="light"]) .logo-pendukung .logo-gelap { display: block; } }
+:root[data-theme="dark"] .logo-pendukung .logo-terang { display: none; }
+:root[data-theme="dark"] .logo-pendukung .logo-gelap { display: block; }

@@ -559,8 +559,11 @@ KLM.terimaKasih = {
   ]
 };
 
-/* Logo pendukung (file di folder assets/img/logo/) */
+/* Logo pendukung (file di folder assets/img/logo/).
+   logoGelap (opsional): versi logo untuk mode gelap, mis. bila tulisannya hitam. */
 KLM.pendukung = [
   { nama: 'Kementerian Transmigrasi Republik Indonesia', logo: 'assets/img/logo/kementerian-transmigrasi.png' },
-  { nama: 'Universitas Brawijaya', logo: 'assets/img/logo/universitas-brawijaya.png' }
+  { nama: 'Universitas Brawijaya', logo: 'assets/img/logo/universitas-brawijaya.png' },
+  { nama: 'PERINTIS', logo: 'assets/img/logo/perintis.png', logoGelap: 'assets/img/logo/perintis-gelap.png' },
+  { nama: 'Center for Culture and Frontier Studies Universitas Brawijaya', logo: 'assets/img/logo/ccfs-ub.png', logoGelap: 'assets/img/logo/ccfs-ub-gelap.png' }
 ];
