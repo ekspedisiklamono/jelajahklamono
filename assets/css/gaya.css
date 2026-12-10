@@ -325,13 +325,24 @@ em { font-style: italic; }
 .kolom-cari svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--ink-2); pointer-events: none; }
 .kolom-cari input { width: 100%; height: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); padding: 0 14px 0 42px; font-size: 1rem; }
 .kolom-cari input:focus { border-color: var(--hutan-2); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--daun) 45%, transparent); }
-.pilih { height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); padding: 0 10px; font-size: .9rem; }
+.pilih {
+  -webkit-appearance: none; appearance: none; height: 40px; border-radius: 10px; border: 1px solid var(--line); background-color: var(--surface); color: var(--ink);
+  padding: 0 2.5rem 0 .875rem; font: 600 .9rem/1.2 var(--font-ui); cursor: pointer; min-width: 0; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: calc(100% - 1.25rem) 52%, calc(100% - .9rem) 52%; background-size: .36rem .36rem; background-repeat: no-repeat;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.pilih:hover { border-color: var(--hutan-2); }
+.pilih:focus { border-color: var(--hutan-2); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--daun) 45%, transparent); }
+.pilih option { background: var(--surface); color: var(--ink); font-weight: 500; }
+.alat-baris .pilih:has(option:checked:not([value=""])) { border-color: var(--hutan-2); background-color: color-mix(in srgb, var(--daun) 18%, var(--surface)); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .hitung { color: var(--ink-2); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .peringatan {
   display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 14px 16px; border-radius: 10px;
   background: color-mix(in srgb, var(--merah) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--merah) 30%, var(--line)); font-size: .92rem;
 }
+.alat-tanaman .peringatan { margin-top: .75rem; }
 .peringatan svg { width: 20px; height: 20px; color: var(--merah); margin-top: 2px; }
 .lipat { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .lipat > summary { cursor: pointer; padding: 14px 16px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
@@ -1746,13 +1757,14 @@ em { font-style: italic; }
 @media (prefers-reduced-motion: reduce) { .pintu, .pintu:hover { transition: none; transform: none; } }
 
 /* plant filters: search + two selects, a labelled row of uses, then results with sorting */
-.alat-tanaman { gap: 1rem; margin-top: 1.75rem; }
+.alat-tanaman { gap: 1rem; margin-top: 1.75rem; margin-bottom: 2rem; }
 .alat-tanaman .alat-baris { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; align-items: end; }
 .alat-tanaman .kolom-cari { grid-column: 1 / -1; max-width: none; }
 @media (min-width: 900px) { .alat-tanaman .alat-baris { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); } .alat-tanaman .kolom-cari { grid-column: auto; } }
 .pilih-label { display: grid; gap: .3rem; min-width: 0; }
 .pilih-label > span { font-size: .78rem; font-weight: 600; color: var(--ink-2); }
-.alat-tanaman .alat-baris .pilih { width: 100%; height: 2.875rem; }
+.alat-tanaman .alat-baris .pilih { width: 100%; height: 2.875rem; font-size: .95rem; }
+.hasil-baris .pilih { height: 2.5rem; }
 .chips-bingkai { display: grid; gap: .4rem; min-width: 0; margin-top: .25rem; }
 .chips-label { font-size: .78rem; font-weight: 600; color: var(--ink-2); }
 @media (max-width: 899px) {
