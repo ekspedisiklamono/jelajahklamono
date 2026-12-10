@@ -37,7 +37,7 @@ _atraksi = [{'@type': 'TouristAttraction', 'name': e['judul']['id'] if isinstanc
 _ig = (_data['s'] or {}).get('instagram') or ''
 LD = {'@context': 'https://schema.org', '@graph': [
   {'@type': 'WebSite', '@id': URL + '#situs', 'url': URL, 'name': 'Jelajah Klamono', 'description': DESC_SEO, 'inLanguage': ['id', 'en'], 'publisher': {'@id': URL + '#tim'}},
-  {'@type': 'Organization', '@id': URL + '#tim', 'name': 'Tim Ekspedisi Patriot 20 Universitas Brawijaya', 'url': URL,
+  {'@type': 'Organization', '@id': URL + '#tim', 'name': 'Tim Ekspedisi Patriot 20 Universitas Brawijaya', 'url': URL, 'logo': URL + 'logo-512.png',
    'email': (_data['s'] or {}).get('emailTim') or None, 'sameAs': ['https://www.instagram.com/' + _ig.strip('@') + '/'] if _ig and not _ig.startswith('http') else ([_ig] if _ig else [])},
   {'@type': 'TouristDestination', '@id': URL + '#klamono', 'name': 'Distrik Klamono', 'url': URL, 'image': GAMBAR,
    'description': 'Kawasan hutan dan kampung Suku Moi di Kabupaten Sorong, Papua Barat Daya, dengan wisata berbasis komunitas: trekking hutan, pengamatan burung, tokok sagu, kerajinan, tari, dan budidaya ikan.',
@@ -68,7 +68,10 @@ site = f'''<!doctype html>
 <meta property="og:description" content="{DESC_SEO}">
 <meta property="og:image" content="{GAMBAR}">
 {SEO}
-<link rel="icon" href="{FAV}">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 {FONTS}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="assets/css/gaya.css">

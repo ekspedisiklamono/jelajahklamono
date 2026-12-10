@@ -150,3 +150,5 @@ main.hal-utama { flex: 1; padding-top: 18px; padding-bottom: 64px !important; }
 @media (max-width: 859px) { .hal-tanaman .hal-foto img, .hal-tanaman .hal-foto .hal-foto-kosong { aspect-ratio: 4 / 3; } }
 .hal-kaki-saudara { margin-top: 22px !important; }
 .hal-redup-kaki { color: var(--band-soft); font-size: .86rem; }
+.hal-daftar-langkah, .hal-daftar-titik { font-family: var(--font-read); line-height: 1.65; padding-left: 1.3em; margin: 0; max-width: 68ch; }
+.hal-daftar-langkah li, .hal-daftar-titik li { margin-bottom: .5em; }

@@ -15,7 +15,12 @@ HARI = datetime.date.today().isoformat()
 TERBIT = '2026-11-10'
 
 _raw = json.loads(subprocess.run(['node', os.path.join(R, '_alat', 'data.js'), R], capture_output=True, text=True, check=True).stdout)
-KLM, T, LOGO = _raw['KLM'], _raw['TEKS'], _raw['logo']
+KLM, T, LOGO, INFO = _raw['KLM'], _raw['TEKS'], _raw['logo'], _raw['INFO']
+# a page keeps its last-changed date until its content really changes (search engines distrust a sitemap where everything is 'today')
+TGL = '@@TGL@@'
+_LASTMOD_F = os.path.join(R, '_alat', 'lastmod.json')
+LASTMOD = json.load(open(_LASTMOD_F)) if os.path.exists(_LASTMOD_F) else {}
+GAMBAR_HAL = {}
 CFG = KLM['pengaturan']
 TANAMAN = KLM['tanaman']
 BAB = KLM['bab']
@@ -29,7 +34,6 @@ SAUDARA = [x for x in KLM.get('situsSaudara', []) if x.get('url')]
 
 e = lambda s: html.escape(str(s or ''), quote=True)
 import urllib.parse
-FAV = 'data:image/svg+xml,' + urllib.parse.quote(LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1).replace(' aria-hidden="true"', ''), safe=" =:/'\",.-")
 TEMA = "<script>try{var t=localStorage.getItem('klm-tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>"
 
 
@@ -83,7 +87,16 @@ NAV = [('/', 'Beranda'), ('/wisata/', 'Wisata'), ('/tanaman/', 'Tanaman obat'), 
 CSSV = None
 
 
-def halaman(path, judul, desk, isi, *, gambar_og=None, jenis='article', jsonld='', aktif=''):
+def tanggal_ubah(kunci, isi_bytes):
+    import hashlib
+    h = hashlib.sha1(isi_bytes).hexdigest()[:16]
+    lama = LASTMOD.get(kunci)
+    if not lama or lama[0] != h:
+        LASTMOD[kunci] = [h, HARI]
+    return LASTMOD[kunci][1]
+
+
+def halaman(path, judul, desk, isi, *, gambar_og=None, jenis='article', jsonld='', aktif='', berkas=None, robots='index, follow, max-image-preview:large'):
     global CSSV
     if CSSV is None:
         import hashlib
@@ -98,7 +111,7 @@ def halaman(path, judul, desk, isi, *, gambar_og=None, jenis='article', jsonld='
 <title>{e(judul)}</title>
 <meta name="description" content="{e(desk)}">
 <link rel="canonical" href="{URL}{path}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#1F3B26">
 <meta property="og:type" content="{jenis}">
 <meta property="og:site_name" content="Jelajah Klamono">
@@ -107,8 +120,13 @@ def halaman(path, judul, desk, isi, *, gambar_og=None, jenis='article', jsonld='
 <meta property="og:title" content="{e(judul)}">
 <meta property="og:description" content="{e(desk)}">
 <meta property="og:image" content="{e(gambar_og or gambar(None))}">
+<meta property="og:image:alt" content="{e(judul)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{FAV}">
+<meta name="twitter:image" content="{e(gambar_og or gambar(None))}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/gaya.css?v={CSSV}">
@@ -140,7 +158,9 @@ def halaman(path, judul, desk, isi, *, gambar_og=None, jenis='article', jsonld='
 </body>
 </html>
 '''
-    berkas = os.path.join(R, path.strip('/'), 'index.html')
+    doc = doc.replace(TGL, tanggal_ubah(path, re.sub(r'\?v=\w+', '', doc).encode('utf-8')))  # a stylesheet update is not a content change
+    GAMBAR_HAL[path] = list(dict.fromkeys(URL + m for m in re.findall(r'<img[^>]+src="(/[^"]+)"', isi)))[:8]
+    berkas = berkas or os.path.join(R, path.strip('/'), 'index.html')
     os.makedirs(os.path.dirname(berkas), exist_ok=True)
     with open(berkas, 'w', encoding='utf-8') as f:
         f.write(doc)
@@ -222,7 +242,7 @@ def buat_tanaman():
 <nav class="hal-sebelah" aria-label="Tanaman lain">{f'<a rel="prev" href="/tanaman/{e(sebelum["id"])}/"><small>Sebelumnya</small><b>{e(sebelum["nama"])}</b></a>' if sebelum else '<span></span>'}{f'<a rel="next" href="/tanaman/{e(sesudah["id"])}/"><small>Berikutnya</small><b>{e(sesudah["nama"])}</b></a>' if sesudah else ''}</nav>'''
         artikel = {'@type': 'Article', '@id': URL + path + '#artikel', 'headline': judul_seo[:110], 'description': desk, 'inLanguage': 'id',
                    'image': [gambar(p.get('foto'))] if p.get('foto') else [gambar(None)], 'author': TIM, 'publisher': SITUS, 'isPartOf': {'@id': URL + '/tanaman/#koleksi'},
-                   'mainEntityOfPage': URL + path, 'datePublished': TERBIT, 'dateModified': HARI,
+                   'mainEntityOfPage': URL + path, 'datePublished': TERBIT, 'dateModified': TGL,
                    'about': {'@type': 'Taxon', 'name': latin or p['nama'], 'alternateName': [x for x in [p['nama'], p.get('moi'), p.get('alias'), p.get('lokal')] if x]},
                    'keywords': ', '.join(x for x in [p['nama'], p.get('moi'), latin, 'tanaman obat', 'Suku Moi', 'Klamono', 'Papua'] if x)}
         urls.append(halaman(path, judul_seo, desk, isi, gambar_og=gambar(p.get('foto')) if p.get('foto') else None, jsonld=ld(artikel, j_remah), aktif='/tanaman/'))
@@ -299,7 +319,7 @@ def buat_pengetahuan():
 </article>
 <nav class="hal-sebelah" aria-label="Bab lain">{f'<a rel="prev" href="/pengetahuan/{e(sebelum["id"])}/"><small>Bab sebelumnya</small><b>{e(L(sebelum["judul"]))}</b></a>' if sebelum else '<span></span>'}{f'<a rel="next" href="/pengetahuan/{e(sesudah["id"])}/"><small>Bab berikutnya</small><b>{e(L(sesudah["judul"]))}</b></a>' if sesudah else ''}</nav>'''
         artikel = {'@type': 'Article', 'headline': judul, 'description': desk, 'inLanguage': 'id', 'author': TIM, 'publisher': SITUS,
-                   'image': [gambar(b.get('sampul'))], 'mainEntityOfPage': URL + path, 'datePublished': TERBIT, 'dateModified': HARI,
+                   'image': [gambar(b.get('sampul'))], 'mainEntityOfPage': URL + path, 'datePublished': TERBIT, 'dateModified': TGL,
                    'about': {'@type': 'Place', 'name': 'Distrik Klamono, Kabupaten Sorong, Papua Barat Daya'}}
         urls.append(halaman(path, f'{judul} | Sejarah & Budaya Klamono', desk, isi, gambar_og=gambar(b.get('sampul')) if b.get('sampul') else None,
                             jsonld=ld(artikel, j_remah), aktif='/pengetahuan/'))
@@ -334,6 +354,17 @@ def buat_kamus():
 
 
 # ---------------------------------------------------------------- experiences
+def _wa(n):
+    d = re.sub(r'\D', '', str(n or ''))
+    return ('+62 ' + re.sub(r'^(\d{3})(\d{4})(\d+)$', r'\1-\2-\3', d[2:])) if d.startswith('62') else ('+' + d if d else '')
+
+
+# FAQ answers carry the same contact details the app shows ({k} who answers, {w} reply time, {wa} number)
+FAQ = [(q, a.replace('{k}', L(CFG.get('namaOperator')) if CFG.get('whatsappOperator') else T['kontak.resmi'])
+            .replace('{w}', L((CFG.get('pemesanan') or {}).get('waktuBalasan')) or '1–3 hari')
+            .replace('{wa}', _wa(CFG.get('whatsappOperator') or CFG.get('whatsappTim')))) for q, a in L(INFO['faq'])]
+
+
 def buat_wisata():
     urls = []
     for w in WISATA:
@@ -388,10 +419,14 @@ def buat_wisata():
 <h1>Wisata di Klamono, Sorong</h1>
 <p class="hal-lead">Pengalaman wisata berbasis kampung di Distrik Klamono, Kabupaten Sorong, Papua Barat Daya: trekking Hutan Klawosom, mengamati burung, tokok sagu, kerajinan dan tari Moi, budidaya ikan, sampai sumur minyak bersejarah. Dikelola bersama warga; pesan langsung ke kampung.</p>
 <p class="hal-aksi"><a class="tombol" href="/#jelajah">Buka peta &amp; pesan</a></p></header>
-{bagian}'''
+{bagian}
+<section class="hal-kelompok hal-kolom"><h2>Cara ke Klamono</h2><ol class="hal-daftar-langkah">{''.join(f'<li>{e(x)}</li>' for x in L(INFO['cara']))}</ol></section>
+<section class="hal-kelompok hal-kolom"><h2>Etika berkunjung ke kampung Moi</h2><ul class="hal-daftar-titik">{''.join(f'<li>{e(x)}</li>' for x in L(INFO['etika']))}</ul></section>
+<section class="hal-kelompok hal-kolom"><h2>Pertanyaan yang sering diajukan</h2><dl class="hal-istilah">{''.join(f'<div><dt>{e(q)}</dt><dd>{e(a)}</dd></div>' for q, a in FAQ)}</dl></section>'''
+    tanya = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
     urls.insert(0, halaman('/wisata/', 'Wisata Klamono, Sorong: Hutan Klawosom, Tokok Sagu & Budaya Moi',
                            'Wisata kampung di Klamono, Sorong, Papua Barat Daya: trekking Hutan Klawosom, birdwatching, tokok sagu, tari dan kerajinan Moi. Pesan langsung ke kampung.',
-                           isi, jenis='website', jsonld=ld({'@type': 'CollectionPage', 'name': 'Wisata di Klamono', 'isPartOf': SITUS}, j_remah), aktif='/wisata/'))
+                           isi, jenis='website', jsonld=ld({'@type': 'CollectionPage', 'name': 'Wisata di Klamono', 'isPartOf': SITUS}, tanya, j_remah), aktif='/wisata/'))
     return urls
 
 
@@ -413,7 +448,7 @@ def buat_kisah():
 {f'<p class="hal-aksi hal-kolom">{tautan}</p>' if tautan else ''}
 </article>'''
         tulisan = {'@type': 'NewsArticle' if a['kategori'] == 'berita' else 'Article', 'headline': judul[:110], 'description': desk, 'inLanguage': 'id',
-                   'datePublished': a['tanggal'], 'dateModified': HARI, 'author': {'@type': 'Person', 'name': re.sub(r'\s*\(.*\)$', '', a['penulis'])},
+                   'datePublished': a['tanggal'], 'dateModified': TGL, 'author': {'@type': 'Person', 'name': re.sub(r'\s*\(.*\)$', '', a['penulis'])},
                    'publisher': SITUS, 'image': [gambar(a.get('foto'))], 'mainEntityOfPage': URL + path}
         urls.append(halaman(path, judul if len(judul) > 52 else f'{judul} | Jelajah Klamono', desk, isi, gambar_og=gambar(a.get('foto')) if a.get('foto') else None,
                             jsonld=ld(tulisan, j_remah), aktif='/kisah/'))
@@ -429,18 +464,57 @@ def buat_kisah():
     return urls
 
 
+def buat_404():
+    isi = """<header class="hal-kepala-hal"><p class="hal-atas">Halaman tidak ditemukan</p><h1>Jalurnya buntu di sini</h1>
+<p class="hal-lead">Alamat yang kamu buka tidak ada atau sudah pindah. Coba mulai lagi dari salah satu halaman ini.</p>
+<p class="hal-aksi"><a class="tombol" href="/">Ke beranda</a> <a class="tombol halus" href="/wisata/">Wisata Klamono</a> <a class="tombol halus" href="/tanaman/">Tanaman obat</a> <a class="tombol halus" href="/pengetahuan/">Sejarah &amp; budaya</a></p></header>"""
+    halaman('/404.html', 'Halaman tidak ditemukan | Jelajah Klamono', 'Halaman ini tidak ada di Jelajah Klamono.', isi, jenis='website',
+            berkas=os.path.join(R, '404.html'), robots='noindex, follow')
+
+
+def buat_llms():
+    """llms.txt: a plain map of the site for AI assistants (https://llmstxt.org)."""
+    baris = ['# Jelajah Klamono', '',
+             '> Website wisata kampung dan pustaka pengetahuan lokal Suku Moi di Distrik Klamono, Kabupaten Sorong, Papua Barat Daya, Indonesia. '
+             'Disusun oleh Tim Ekspedisi Patriot 20 Universitas Brawijaya bersama warga Klamono Raya (2026). Pengetahuan lokal di situs ini milik masyarakat adat Moi.', '',
+             f'Wisata dipesan langsung ke kampung lewat {URL}/#jelajah; biaya disepakati dengan admin lewat WhatsApp {_wa(CFG.get("whatsappOperator") or CFG.get("whatsappTim"))}. '
+             f'Kontak tim: {CFG["emailTim"]}, Instagram @{CFG["instagram"]}. Situs dalam bahasa Indonesia; aplikasi utama juga tersedia dalam bahasa Inggris.', '',
+             '## Wisata', f'- [Semua pengalaman wisata di Klamono]({URL}/wisata/): {len(WISATA)} pengalaman di kampung-kampung Klamono, cara ke Klamono, etika berkunjung, dan tanya jawab']
+    baris += [f'- [{L(w["judul"])}]({URL}/wisata/{w["id"]}/): Kampung {KAMPUNG.get(w["kampung"], w["kampung"])}. {potong(L(w["ringkas"]), 140)}' for w in WISATA]
+    baris += ['', '## Tanaman obat Suku Moi', f'- [Katalog {len(TANAMAN)} tanaman obat]({URL}/tanaman/): nama Moi, nama latin, kegunaan, bagian yang dipakai, cara pengolahan']
+    baris += [f'- [{p["nama"]}' + (f' ({p["latin"]})' if p.get('latin') else '') + f']({URL}/tanaman/{p["id"]}/)' + (f': nama Moi {p["moi"]}' if p.get('moi') else '') for p in TANAMAN]
+    baris += ['', '## Sejarah dan budaya Klamono', f'- [Semua bab]({URL}/pengetahuan/)']
+    baris += [f'- [{L(b["judul"])}]({URL}/pengetahuan/{b["id"]}/): {potong(L(b["ringkas"]), 140)}' for b in BAB]
+    baris += [f'- [Kamus istilah Moi dan Klamono]({URL}/kamus/): {len(KAMUS)} istilah adat, tempat, dan sejarah']
+    baris += ['', '## Kisah dan berita', f'- [Semua kisah dan berita]({URL}/kisah/)']
+    baris += [f'- [{L(a["judul"])}]({URL}/kisah/{a["id"]}/): {tgl(a["tanggal"])}' for a in KISAH]
+    baris += ['', '## Buku saku (PDF)'] + [f'- [{L(b.get("judul")) or b["id"]}]({URL}/{b["pdf"]})' for b in KLM['buku']]
+    baris += ['', '## Optional', '- Pengetahuan tanaman obat dicatat dari tuturan warga, bukan anjuran medis. Konsultasikan dengan tenaga kesehatan sebelum memakainya.']
+    open(os.path.join(R, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(baris) + '\n')
+
+
 def main():
     for d in ['tanaman', 'pengetahuan', 'wisata', 'kisah', 'kamus']:
         shutil.rmtree(os.path.join(R, d), ignore_errors=True)
     urls = buat_wisata() + buat_tanaman() + buat_pengetahuan() + buat_kamus() + buat_kisah()
+    buat_404()
+    buat_llms()
     prior = {'/': '1.0', '/tanaman/': '0.9', '/wisata/': '0.9', '/pengetahuan/': '0.8', '/kisah/': '0.6', '/kamus/': '0.6'}
     semua = ['/'] + urls + ['/' + BUKU['tanaman-obat']['pdf'], '/' + BUKU['sejarah-klamono']['pdf']]
+    # the home page and the PDFs change only when their files do
+    tanggal_ubah('/', open(os.path.join(R, 'index.html'), 'rb').read())
+    for u in semua[-2:]:
+        tanggal_ubah(u, open(os.path.join(R, u.lstrip('/')), 'rb').read())
+    GAMBAR_HAL['/'] = [URL + '/assets/img/foto/koba-koba-warga.jpg']
     with open(os.path.join(R, 'sitemap.xml'), 'w', encoding='utf-8') as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n')
         for u in semua:
             p = prior.get(u, '0.5' if u.endswith('.pdf') else '0.7')
-            f.write(f'  <url><loc>{URL}{u}</loc><lastmod>{HARI}</lastmod><priority>{p}</priority></url>\n')
+            gb = ''.join(f'<image:image><image:loc>{e(g)}</image:loc></image:image>' for g in GAMBAR_HAL.get(u, []))
+            f.write(f'  <url><loc>{URL}{u}</loc><lastmod>{LASTMOD[u][1]}</lastmod><priority>{p}</priority>{gb}</url>\n')
         f.write('</urlset>\n')
+    with open(_LASTMOD_F, 'w') as f:
+        json.dump({k: LASTMOD[k] for k in sorted(LASTMOD) if k in semua or k == '/404.html'}, f, indent=0)
     print(f'{len(urls)} halaman statis + sitemap ({len(semua)} URL)')
 
 
