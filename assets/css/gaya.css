@@ -1780,3 +1780,31 @@ em { font-style: italic; }
 
 /* ---------- wide screens: type and the page width grow together instead of leaving a narrow column ---------- */
 @media (min-width: 1440px) { html { font-size: clamp(100%, calc(.4vw + 10.25px), 131.25%); } :root { --maxw: 85rem; } }
+
+/* ---------- Model NOKEN: a net bag whose five knots are the five principles ---------- */
+.noken-atas { display: grid; gap: 1.5rem 3rem; align-items: center; }
+@media (min-width: 900px) { .noken-atas { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.noken-figur { width: min(100%, 13rem); justify-self: center; }
+@media (min-width: 900px) { .noken-figur { width: min(100%, 19rem); justify-self: end; margin-top: -1.5rem; } }
+.noken-gambar { display: block; width: 100%; height: auto; overflow: visible; }
+.nk-tali { fill: none; stroke: #B6D167; stroke-width: 3.2; stroke-linecap: round; }
+.nk-tali-2 { stroke: #8FB04A; }
+.nk-isi { fill: rgba(182, 209, 103, .08); }
+.nk-jaring { fill: none; stroke: #B6D167; stroke-width: 2; opacity: .55; }
+.nk-tepi { fill: none; stroke: #B6D167; stroke-width: 2.6; }
+.nk-bibir { fill: none; stroke: #B6D167; stroke-width: 5; stroke-linecap: round; }
+.simpul { transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
+.simpul circle { fill: #B6D167; stroke: #1F3B26; stroke-width: 4; transition: fill .2s ease; }
+.simpul text { font: 800 18px var(--font-display); fill: #1F3B26; text-anchor: middle; }
+/* pointing at a principle lights up its knot */
+.noken-model:has(.noken-akronim li:nth-child(1):hover) .simpul:nth-of-type(1),
+.noken-model:has(.noken-akronim li:nth-child(2):hover) .simpul:nth-of-type(2),
+.noken-model:has(.noken-akronim li:nth-child(3):hover) .simpul:nth-of-type(3),
+.noken-model:has(.noken-akronim li:nth-child(4):hover) .simpul:nth-of-type(4),
+.noken-model:has(.noken-akronim li:nth-child(5):hover) .simpul:nth-of-type(5) { transform: scale(1.22); }
+.noken-model:has(.noken-akronim li:nth-child(1):hover) .simpul:nth-of-type(1) circle,
+.noken-model:has(.noken-akronim li:nth-child(2):hover) .simpul:nth-of-type(2) circle,
+.noken-model:has(.noken-akronim li:nth-child(3):hover) .simpul:nth-of-type(3) circle,
+.noken-model:has(.noken-akronim li:nth-child(4):hover) .simpul:nth-of-type(4) circle,
+.noken-model:has(.noken-akronim li:nth-child(5):hover) .simpul:nth-of-type(5) circle { fill: #F1F5E6; }
+@media (prefers-reduced-motion: reduce) { .simpul { transition: none; } }
