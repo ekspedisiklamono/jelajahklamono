@@ -1808,3 +1808,46 @@ em { font-style: italic; }
 .noken-model:has(.noken-akronim li:nth-child(4):hover) .noken-gambar .nk-simpul:nth-of-type(4) circle,
 .noken-model:has(.noken-akronim li:nth-child(5):hover) .noken-gambar .nk-simpul:nth-of-type(5) circle { fill: #F1F5E6; }
 @media (prefers-reduced-motion: reduce) { .noken-gambar .nk-simpul { transition: none; } }
+
+/* ---------- motion (only when the visitor has not asked for less) ---------- */
+@keyframes muncul { from { opacity: 0; translate: 0 1.25rem; } }
+@keyframes muncul-foto { from { opacity: 0; scale: 1.04; } }
+@keyframes gambar-garis { to { stroke-dashoffset: 0; } }
+@keyframes simpul-pop { 0% { scale: 0; } 70% { scale: 1.15; } 100% { scale: 1; } }
+@keyframes pop { from { scale: .6; } }
+@keyframes putar { from { rotate: -120deg; scale: .4; opacity: 0; } }
+@keyframes langkah { 30% { rotate: -8deg; translate: 0 -2px; } 60% { rotate: 5deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* scroll reveal: JS marks blocks with data-muncul and adds .tampak once they are on screen */
+  .anim [data-muncul]:not(.tampak) { opacity: 0; }
+  .anim [data-muncul].tampak { animation: muncul .7s cubic-bezier(.2, .7, .2, 1) var(--tunda, 0ms) backwards; }
+  /* page openings: the words arrive one after another, the photo settles */
+  .anim .hero-kata > *, .anim .judul-halaman > * { animation: muncul .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .anim .hero-kata > :nth-child(2), .anim .judul-halaman > :nth-child(2) { animation-delay: .08s; }
+  .anim .hero-kata > :nth-child(3), .anim .judul-halaman > :nth-child(3) { animation-delay: .16s; }
+  .anim .hero-kata > :nth-child(4) { animation-delay: .24s; }
+  .anim .hero-kata > :nth-child(5) { animation-delay: .32s; }
+  .anim .hero-kata > :nth-child(6) { animation-delay: .4s; }
+  .anim .hero-foto { animation: muncul-foto 1.1s cubic-bezier(.2, .7, .2, 1) .15s backwards; }
+  .hero-angka dt { font-variant-numeric: tabular-nums; }
+  /* Model NOKEN: the bag is drawn line by line, then the five knots are tied in order */
+  .anim .noken-model .noken-gambar [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .anim .noken-model.tampak .nk-tepi { animation: gambar-garis 1.1s ease-in-out .2s forwards; }
+  .anim .noken-model.tampak .nk-tali { animation: gambar-garis 1s ease-in-out .7s forwards; }
+  .anim .noken-model.tampak .nk-tali-2 { animation-delay: .85s; }
+  .anim .noken-model.tampak .nk-bibir { animation: gambar-garis .5s ease-out 1.1s forwards; }
+  .anim .noken-model.tampak .nk-jaring { animation: gambar-garis 1.6s ease-in-out .5s forwards; }
+  .anim .noken-model:not(.tampak) .nk-simpul { scale: 0; }
+  .anim .noken-model.tampak .nk-simpul { animation: simpul-pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+  .anim .noken-model.tampak .nk-simpul:nth-of-type(1) { animation-delay: 1.5s; }
+  .anim .noken-model.tampak .nk-simpul:nth-of-type(2) { animation-delay: 1.62s; }
+  .anim .noken-model.tampak .nk-simpul:nth-of-type(3) { animation-delay: 1.74s; }
+  .anim .noken-model.tampak .nk-simpul:nth-of-type(4) { animation-delay: 1.86s; }
+  .anim .noken-model.tampak .nk-simpul:nth-of-type(5) { animation-delay: 1.98s; }
+  /* small answers to the visitor's own actions */
+  .merek:hover svg { animation: langkah .7s ease-in-out; }
+  .tombol-tema svg { animation: putar .5s cubic-bezier(.2, .8, .2, 1); }
+  .nav-bawah a[aria-current="page"] svg, .nav-atas a[aria-current="page"], .pintu[aria-current="page"] .pintu-ikon, .bahasa button[aria-pressed="true"] { animation: pop .35s cubic-bezier(.3, 1.5, .5, 1); }
+  .tombol, .tombol-ikon, .chip, .pintu, .kartu-saudara { transition-property: background-color, border-color, color, box-shadow, transform, scale; }
+  .tombol:active, .tombol-ikon:active, .chip:active, .pintu:active, .kartu-saudara:active { scale: .97; }
+}

@@ -868,6 +868,43 @@
     if (r.page === 'pustaka') ikatPustaka(r.tab, r);
     var judul = { beranda: 'Klamono', jelajah: t('jelajah.judul'), pustaka: t('pustaka.judul'), tentang: t('tentang.judul') }[r.page];
     document.title = r.page === 'beranda' ? t('judul.beranda') : judul + ' · Jelajah Klamono';
+    animasiHalaman();
+  }
+
+  /* motion: blocks rise into place as they scroll into view (siblings one after another) and the hero numbers count up.
+     Nothing is hidden when the visitor asks for less motion or the browser has no IntersectionObserver. */
+  var pengamatMuncul = null;
+  var MUNCUL_BLOK = '.kepala-bagian, .noken-model, .terima-panel, .unggulan-foto, .kartu-info';
+  var MUNCUL_DERET = '.grid-saudara > *, .pintu-pustaka > *, .logo-pendukung > *, .noken-akronim > li, .grid-tim > *, .grid-tiga > *, .grid-bab > *, .galeri > *, .rak-buku > *, .jalur-kampung > *, .terima-jalur > *, .grid-herbarium > *';
+  function animasiHalaman() {
+    if (geraknyaDikurangi() || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('anim');
+    if (!pengamatMuncul) pengamatMuncul = new IntersectionObserver(function (ee) {
+      ee.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        pengamatMuncul.unobserve(e.target);
+        if (e.target.matches('.hero-angka')) hitungNaik(e.target); else e.target.classList.add('tampak');
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    var isi = $('#isi');
+    $$(MUNCUL_BLOK + ', ' + MUNCUL_DERET, isi).forEach(function (el) {
+      var i = el.matches(MUNCUL_BLOK) ? 0 : Array.prototype.indexOf.call(el.parentNode.children, el) % 6;
+      el.style.setProperty('--tunda', i * 70 + 'ms');
+      el.setAttribute('data-muncul', '');
+      pengamatMuncul.observe(el);
+    });
+    $$('.hero-angka', isi).forEach(function (el) { pengamatMuncul.observe(el); });
+  }
+  function hitungNaik(dl) {
+    $$('dt', dl).forEach(function (dt) {
+      var n = parseInt(dt.textContent, 10), t0 = performance.now();
+      if (!(n > 1)) return;
+      (function langkah(kini) {
+        var p = Math.min(1, (kini - t0) / 1100);
+        dt.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(langkah);
+      })(t0);
+    });
   }
 
   function tanamanHariIni() {
@@ -2039,7 +2076,7 @@
       '<section class="pita noken-model berombak" aria-labelledby="noken-judul"><div class="wrap">' +
       '<div class="noken-atas"><div class="noken-kepala"><p class="noken-label">' + esc(t('noken.label')) + '</p><h2 id="noken-judul">' + esc(t('noken.judul')) + '</h2><p>' + esc(t('noken.sub')) + '</p></div>' +
       // the five principles are the five knots that hold the net together
-      '<div class="noken-figur"><svg class="noken-gambar" viewBox="0 0 320 360" aria-hidden="true"><defs><clipPath id="noken-kantong"><path d="M86 150C60 180 38 236 50 280C64 330 116 346 160 346C204 346 256 330 270 280C282 236 260 180 234 150Z"/></clipPath></defs><path class="nk-tali" d="M94 152C70 -6 250 -6 226 152"/><path class="nk-tali nk-tali-2" d="M102 152C82 6 238 6 218 152"/><path class="nk-isi" d="M86 150C60 180 38 236 50 280C64 330 116 346 160 346C204 346 256 330 270 280C282 236 260 180 234 150Z"/><path class="nk-jaring" clip-path="url(#noken-kantong)" d="M-496 140L-286 350M-304 140L-514 350M-440 140L-230 350M-248 140L-458 350M-384 140L-174 350M-192 140L-402 350M-328 140L-118 350M-136 140L-346 350M-272 140L-62 350M-80 140L-290 350M-216 140L-6 350M-24 140L-234 350M-160 140L50 350M32 140L-178 350M-104 140L106 350M88 140L-122 350M-48 140L162 350M144 140L-66 350M8 140L218 350M200 140L-10 350M64 140L274 350M256 140L46 350M120 140L330 350M312 140L102 350M176 140L386 350M368 140L158 350M232 140L442 350M424 140L214 350M288 140L498 350M480 140L270 350M344 140L554 350M536 140L326 350M400 140L610 350M592 140L382 350M456 140L666 350M648 140L438 350M512 140L722 350M704 140L494 350"/><path class="nk-tepi" d="M86 150C60 180 38 236 50 280C64 330 116 346 160 346C204 346 256 330 270 280C282 236 260 180 234 150Z"/><path class="nk-bibir" d="M84 151C120 160 200 160 236 151"/><g class="nk-simpul"><circle cx="104" cy="236" r="17"/><text x="104" y="242">N</text></g><g class="nk-simpul"><circle cx="132" cy="264" r="17"/><text x="132" y="270">O</text></g><g class="nk-simpul"><circle cx="160" cy="236" r="17"/><text x="160" y="242">K</text></g><g class="nk-simpul"><circle cx="188" cy="264" r="17"/><text x="188" y="270">E</text></g><g class="nk-simpul"><circle cx="216" cy="236" r="17"/><text x="216" y="242">N</text></g></svg></div></div>' +
+      '<div class="noken-figur"><svg class="noken-gambar" viewBox="0 0 320 360" aria-hidden="true"><defs><clipPath id="noken-kantong"><path d="M86 150C60 180 38 236 50 280C64 330 116 346 160 346C204 346 256 330 270 280C282 236 260 180 234 150Z"/></clipPath></defs><path pathLength="1" class="nk-tali" d="M94 152C70 -6 250 -6 226 152"/><path pathLength="1" class="nk-tali nk-tali-2" d="M102 152C82 6 238 6 218 152"/><path class="nk-isi" d="M86 150C60 180 38 236 50 280C64 330 116 346 160 346C204 346 256 330 270 280C282 236 260 180 234 150Z"/><path pathLength="1" class="nk-jaring" clip-path="url(#noken-kantong)" d="M-496 140L-286 350M-304 140L-514 350M-440 140L-230 350M-248 140L-458 350M-384 140L-174 350M-192 140L-402 350M-328 140L-118 350M-136 140L-346 350M-272 140L-62 350M-80 140L-290 350M-216 140L-6 350M-24 140L-234 350M-160 140L50 350M32 140L-178 350M-104 140L106 350M88 140L-122 350M-48 140L162 350M144 140L-66 350M8 140L218 350M200 140L-10 350M64 140L274 350M256 140L46 350M120 140L330 350M312 140L102 350M176 140L386 350M368 140L158 350M232 140L442 350M424 140L214 350M288 140L498 350M480 140L270 350M344 140L554 350M536 140L326 350M400 140L610 350M592 140L382 350M456 140L666 350M648 140L438 350M512 140L722 350M704 140L494 350"/><path pathLength="1" class="nk-tepi" d="M86 150C60 180 38 236 50 280C64 330 116 346 160 346C204 346 256 330 270 280C282 236 260 180 234 150Z"/><path pathLength="1" class="nk-bibir" d="M84 151C120 160 200 160 236 151"/><g class="nk-simpul"><circle cx="104" cy="236" r="17"/><text x="104" y="242">N</text></g><g class="nk-simpul"><circle cx="132" cy="264" r="17"/><text x="132" y="270">O</text></g><g class="nk-simpul"><circle cx="160" cy="236" r="17"/><text x="160" y="242">K</text></g><g class="nk-simpul"><circle cx="188" cy="264" r="17"/><text x="188" y="270">E</text></g><g class="nk-simpul"><circle cx="216" cy="236" r="17"/><text x="216" y="242">N</text></g></svg></div></div>' +
       '<ol class="noken-akronim">' + akronim.map(function (a) { return '<li><span class="huruf" aria-hidden="true">' + a[0] + '</span><span class="kata">' + a[1] + '</span><p>' + esc(t(a[2])) + '</p></li>'; }).join('') + '</ol></div></section>' +
       '<div class="wrap">' +
       '<section class="bagian"><div class="kepala-bagian"><h2>' + esc(t('tentang.tim')) + '</h2></div><div class="grid-tim">' + tim + '</div></section>' +
