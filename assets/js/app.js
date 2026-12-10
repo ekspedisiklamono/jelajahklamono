@@ -122,6 +122,9 @@
       'pustaka.sub': 'Pengetahuan Suku Moi tentang tanaman obat, sejarah, adat, dan seni, dicatat bersama warga oleh Tim Ekspedisi Patriot.',
       'pustaka.milik': 'Pengetahuan di pustaka ini milik masyarakat adat Moi dan dicatat untuk pelestarian. Gunakan dengan hormat dan sebutkan sumbernya; untuk kepentingan komersial, mintalah izin.',
       'tab.tanaman': 'Tanaman obat', 'tab.pengetahuan': 'Pengetahuan lokal', 'tab.kamus': 'Kamus istilah', 'tab.kisah': 'Kisah & berita', 'tab.buku': 'Buku saku',
+      'hub.tanaman': 'Nama Moi, khasiat, dan cara olah', 'hub.pengetahuan': 'Sejarah, adat, dan seni Klamono', 'hub.kamus': 'Arti istilah adat dan nama tempat', 'hub.kisah': 'Cerita dan liputan terbaru', 'hub.buku': 'Baca utuh atau unduh PDF',
+      'satuan.tanaman': 'tanaman', 'satuan.pengetahuan': 'bab', 'satuan.kamus': 'istilah', 'satuan.kisah': 'tulisan', 'satuan.buku': 'buku',
+      'filter.kegunaan': 'Kegunaan', 'tema.keGelap': 'Pakai mode gelap', 'tema.keTerang': 'Pakai mode terang',
       'buku.sub': 'Dua buku saku yang disusun Tim Ekspedisi Patriot 2026 bersama masyarakat Klamono Raya. Baca halaman demi halaman di sini, atau unduh PDF-nya.',
       'buku.baca': 'Baca online', 'buku.unduh': 'Unduh PDF ({s})', 'buku.hal': '{n} halaman', 'buku.posisi': 'Halaman {a} dari {n}',
       'buku.sebelum': 'Halaman sebelumnya', 'buku.berikut': 'Halaman berikutnya', 'buku.kembali': 'Semua buku saku', 'buku.teks': 'Baca versi teks',
@@ -236,6 +239,9 @@
       'pustaka.sub': 'Moi knowledge of medicinal plants, history, custom and art, recorded together with residents by Tim Ekspedisi Patriot.',
       'pustaka.milik': 'The knowledge in this library belongs to the Moi people and has been recorded for preservation. Use it respectfully and cite the source; ask permission for any commercial use.',
       'tab.tanaman': 'Medicinal plants', 'tab.pengetahuan': 'Local knowledge', 'tab.kamus': 'Glossary', 'tab.kisah': 'Stories & news', 'tab.buku': 'Pocket books',
+      'hub.tanaman': 'Moi names, uses and preparation', 'hub.pengetahuan': 'History, custom and arts of Klamono', 'hub.kamus': 'Customary terms and place names', 'hub.kisah': 'Latest stories and coverage', 'hub.buku': 'Read in full or download the PDF',
+      'satuan.tanaman': 'plants', 'satuan.pengetahuan': 'chapters', 'satuan.kamus': 'terms', 'satuan.kisah': 'articles', 'satuan.buku': 'books',
+      'filter.kegunaan': 'Used for', 'tema.keGelap': 'Switch to dark mode', 'tema.keTerang': 'Switch to light mode',
       'buku.sub': 'Two pocket books compiled by Tim Ekspedisi Patriot 2026 with the people of Klamono Raya. Read them page by page here, or download the PDF.',
       'buku.baca': 'Read online', 'buku.unduh': 'Download PDF ({s})', 'buku.hal': '{n} pages', 'buku.posisi': 'Page {a} of {n}',
       'buku.sebelum': 'Previous page', 'buku.berikut': 'Next page', 'buku.kembali': 'All pocket books', 'buku.teks': 'Read the text version',
@@ -345,6 +351,9 @@
   IK.perahu = S24 + '<path d="M2 12.5h20c-2.4 3.4-17.6 3.4-20 0z"/><path d="M15.5 3l-4.2 12"/><path d="M14.8 2.2l2 .7-.8 2.5-2.1-.7z"/><path d="M2.5 20c1.6 0 1.6-1 3.2-1s1.6 1 3.2 1 1.6-1 3.2-1 1.6 1 3.2 1 1.6-1 3.2-1 1.6 1 3.2 1"/></svg>';
   IK.tifa = S24 + '<path d="M7.5 3h9c0 3.2-2.3 5.4-2.3 9s2.3 5.8 2.3 9h-9c0-3.2 2.3-5.4 2.3-9S7.5 6.2 7.5 3z"/><path d="M10.4 8.2h3.2M10.4 15.8h3.2"/></svg>';
   IK.toko = S24 + '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg>';
+  IK.bulan = S24 + '<path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.5 8.5 0 1010.7 10.7z"/></svg>';
+  IK.matahari = S24 + '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>';
+  IK.koran = S24 + '<path d="M4 5h13v13a2 2 0 002 2H6a2 2 0 01-2-2z"/><path d="M17 9h3v9a2 2 0 01-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>';
   IK.luar = S24 + '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>';
   IK.olahan = S24 + '<path d="M4 11h16v2.5a6.5 6.5 0 01-6.5 6.5h-3A6.5 6.5 0 014 13.5z"/><path d="M2 11h20"/><path d="M9 7.5c0-1.6 1-1.6 1-3.2M13.5 7.5c0-1.6 1-1.6 1-3.2"/></svg>';
   IK.kamera = S24 + '<path d="M3.5 8.5h3.2l1.6-2.2h7.4l1.6 2.2h3.2v11h-17z"/><circle cx="12" cy="13.6" r="3.6"/></svg>';
@@ -569,7 +578,11 @@
       if (r.page !== 'jelajah') Peta.lepas();
       renderHalaman(r);
       kunciHalaman = kunci;
-      if (!r.sel && !r.kampung && !paksa) window.scrollTo(0, 0);
+      if (!r.sel && !r.kampung && !paksa) {
+        // moving between library sections keeps the section doors at the top instead of jumping back to the title
+        var pintu = ruteSebelum && ruteSebelum.page === 'pustaka' && r.page === 'pustaka' && !r.buku && !ruteSebelum.buku && $('.pintu-pustaka');
+        window.scrollTo(0, pintu ? Math.max(0, pintu.getBoundingClientRect().top + window.scrollY - $('#kepala').offsetHeight - 12) : 0);
+      }
     }
     // modals
     if (r.modal) {
@@ -605,9 +618,11 @@
       '<a href="#jelajah" data-nav="jelajah">' + esc(t('nav.jelajahPanjang')) + '</a>' +
       '<a href="#pustaka" data-nav="pustaka">' + esc(t('nav.pustaka')) + '</a>' +
       '<a href="#tentang" data-nav="tentang">' + esc(t('nav.tentangPanjang')) + '</a></nav>' +
-      '<button class="tombol-ikon tombol-cari" type="button" data-buka-cari aria-label="' + esc(t('cari')) + '">' + IK.cari + '<span class="label">' + esc(t('cari')) + '</span><kbd>/</kbd></button>' +
-      '<div class="bahasa" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="' + (lang === 'id') + '">ID</button><button type="button" data-lang="en" aria-pressed="' + (lang === 'en') + '">EN</button></div>' +
-      '</div>';
+      '<div class="kendali">' +
+      '<button class="tombol-ikon tombol-cari" type="button" data-buka-cari aria-label="' + esc(t('cari')) + '" title="' + esc(t('cari')) + ' ( / )">' + IK.cari + '<span class="label">' + esc(t('cari')) + '</span></button>' +
+      '<button class="tombol-ikon tombol-tema" type="button" data-tema aria-label="' + esc(t(temaGelap() ? 'tema.keTerang' : 'tema.keGelap')) + '" title="' + esc(t(temaGelap() ? 'tema.keTerang' : 'tema.keGelap')) + '">' + (temaGelap() ? IK.matahari : IK.bulan) + '</button>' +
+      '<div class="bahasa" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" lang="id" aria-pressed="' + (lang === 'id') + '">ID</button><button type="button" data-lang="en" lang="en" aria-pressed="' + (lang === 'en') + '">EN</button></div>' +
+      '</div></div>';
     $('#nav-bawah').innerHTML =
       '<a href="#beranda" data-nav="beranda">' + IK.rumah + '<span>' + esc(t('nav.beranda')) + '</span></a>' +
       '<a href="#jelajah" data-nav="jelajah">' + IK.peta + '<span>' + esc(t('nav.jelajah')) + '</span></a>' +
@@ -616,17 +631,22 @@
     $('#kaki').classList.add('berombak');
     $('#kaki').innerHTML =
       '<div class="wrap">' +
-      '<div><h2>' + esc(t('merek.nama')) + '</h2><p style="margin-top:10px;max-width:46ch">' + esc(t('kaki.tentang')) + '</p></div>' +
-      '<div><div class="judul-kecil">' + esc(t('kaki.jelajahi')) + '</div><ul>' +
-      '<li><a href="#jelajah">' + esc(t('nav.jelajahPanjang')) + '</a></li><li><a href="#tanaman">' + esc(t('tab.tanaman')) + '</a></li><li><a href="#pengetahuan">' + esc(t('tab.pengetahuan')) + '</a></li><li><a href="#kamus">' + esc(t('tab.kamus')) + '</a></li><li><a href="#kisah">' + esc(t('tab.kisah')) + '</a></li><li><a href="#tentang">' + esc(t('nav.tentangPanjang')) + '</a></li></ul></div>' +
-      '<div><div class="judul-kecil">' + esc(t('kaki.kontak')) + '</div><ul class="kaki-kontak">' +
-      (waTujuan() ? '<li><span class="kecil">' + esc(t('kontak.wisataJudul')) + '</span><a class="ig-kecil" href="' + esc(tautanWA(t('kontak.tanyaUmum', { k: namaKontak() }))) + '" target="_blank" rel="noopener">' + IK.wa + 'WhatsApp ' + esc(formatWA(waTujuan())) + '</a></li>' : '') +
-      '<li><span class="kecil">' + esc(t('kontak.tulisanJudul')) + '</span><a href="mailto:' + esc(EMAIL) + '">' + esc(EMAIL) + '</a>' +
-      (namaIG(CFG.instagram) ? '<a class="ig-kecil" href="' + esc(tautanIG(namaIG(CFG.instagram))) + '" target="_blank" rel="noopener">' + IK.instagram + 'Instagram @' + esc(namaIG(CFG.instagram)) + '</a>' : '') + '</li>' +
-      '<li>Distrik Klamono, Kabupaten Sorong, Papua Barat Daya</li></ul></div>' +
-      (situsAsli() ? '<nav class="kaki-indeks" aria-label="' + esc(t('kaki.indeks')) + '"><span>' + esc(t('kaki.indeks')) + '</span><a href="/wisata/">' + esc(t('indeks.wisata')) + '</a><a href="/tanaman/">' + esc(t('indeks.tanaman')) + '</a><a href="/pengetahuan/">' + esc(t('indeks.pengetahuan')) + '</a><a href="/kamus/">' + esc(t('indeks.kamus')) + '</a><a href="/kisah/">' + esc(t('indeks.kisah')) + '</a></nav>' : '') +
-      (SAUDARA.length ? '<nav class="kaki-indeks kaki-saudara" aria-label="' + esc(t('saudara.kaki')) + '"><span>' + esc(t('saudara.kaki')) + '</span>' + SAUDARA.map(function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nama) + IK.luar + '<span class="sr-only"> ' + esc(t('saudara.baruTab')) + '</span></a>'; }).join('') + '</nav>' : '') +
-      '<p class="hak">' + esc(t('kaki.hak')) + '</p></div>';
+      '<div class="kaki-merek"><a class="merek merek-kaki" href="#beranda">' + logoSVG() + '<span><b>' + esc(t('merek.nama')) + '</b><small>' + esc(t('merek.sub')) + '</small></span></a>' +
+      '<p>' + esc(t('kaki.tentang')) + '</p></div>' +
+      '<nav class="kaki-kolom" aria-label="' + esc(t('kaki.jelajahi')) + '"><h2>' + esc(t('kaki.jelajahi')) + '</h2><ul>' +
+      '<li><a href="#jelajah">' + esc(t('nav.jelajahPanjang')) + '</a></li><li><a href="#tanaman">' + esc(t('tab.tanaman')) + '</a></li><li><a href="#pengetahuan">' + esc(t('tab.pengetahuan')) + '</a></li>' +
+      '<li><a href="#kamus">' + esc(t('tab.kamus')) + '</a></li><li><a href="#kisah">' + esc(t('tab.kisah')) + '</a></li><li><a href="#buku">' + esc(t('tab.buku')) + '</a></li><li><a href="#tentang">' + esc(t('nav.tentangPanjang')) + '</a></li></ul></nav>' +
+      (SAUDARA.length ? '<nav class="kaki-kolom" aria-label="' + esc(t('saudara.kaki')) + '"><h2>' + esc(t('saudara.kaki')) + '</h2><ul>' + SAUDARA.map(function (x) {
+        return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nama) + IK.luar + '<span class="sr-only"> ' + esc(t('saudara.baruTab')) + '</span></a><span class="kecil">' + esc(L(x.judul)) + '</span></li>';
+      }).join('') + '</ul></nav>' : '') +
+      '<div class="kaki-kolom"><h2>' + esc(t('kaki.kontak')) + '</h2><ul class="kaki-kontak">' +
+      (waTujuan() ? '<li><span class="kecil">' + esc(t('kontak.wisataJudul')) + '</span><a href="' + esc(tautanWA(t('kontak.tanyaUmum', { k: namaKontak() }))) + '" target="_blank" rel="noopener">' + IK.wa + 'WhatsApp ' + esc(formatWA(waTujuan())) + '</a></li>' : '') +
+      '<li><span class="kecil">' + esc(t('kontak.tulisanJudul')) + '</span><a href="mailto:' + esc(EMAIL) + '">' + IK.surat + esc(EMAIL) + '</a>' +
+      (namaIG(CFG.instagram) ? '<a href="' + esc(tautanIG(namaIG(CFG.instagram))) + '" target="_blank" rel="noopener">' + IK.instagram + '@' + esc(namaIG(CFG.instagram)) + '</a>' : '') + '</li>' +
+      '<li class="kecil">Distrik Klamono, Kabupaten Sorong, Papua Barat Daya</li></ul></div>' +
+      '<div class="kaki-bawah"><p class="hak">' + esc(t('kaki.hak')) + '</p>' +
+      (situsAsli() ? '<nav class="kaki-indeks" aria-label="' + esc(t('kaki.indeks')) + '"><a href="/wisata/">' + esc(t('indeks.wisata')) + '</a><a href="/tanaman/">' + esc(t('indeks.tanaman')) + '</a><a href="/pengetahuan/">' + esc(t('indeks.pengetahuan')) + '</a><a href="/kamus/">' + esc(t('indeks.kamus')) + '</a><a href="/kisah/">' + esc(t('indeks.kisah')) + '</a></nav>' : '') +
+      '</div></div>';
     // language banner for visitors whose browser is not Indonesian (once)
     var sp = $('#spanduk');
     var bLang = (navigator.language || 'id').slice(0, 2);
@@ -639,13 +659,14 @@
   // the static index pages (/tanaman/ etc.) exist only on the published site, not in the Claude preview
   function situsAsli() { return /(^|\.)jelajahklamono\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname); }
   function logoSVG() {
-    // noken knot mark: diamond mesh with a knot
-    return '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1F3B26"/><path d="M5 16L16 5l11 11-11 11z" fill="none" stroke="#B6D167" stroke-width="1.6"/><path d="M10.5 10.5l11 11M21.5 10.5l-11 11" stroke="#B6D167" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="#B6D167"/></svg>';
+    // noken: the Papuan net bag, carried with a long strap
+    return '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1F3B26"/><path d="M10 13.5C9.6 6.2 22.4 6.2 22 13.5" fill="none" stroke="#B6D167" stroke-width="2" stroke-linecap="round"/><path d="M8.6 13C6.2 16.8 5.6 22.4 8.9 25.5 11.4 27.7 20.6 27.7 23.1 25.5 26.4 22.4 25.8 16.8 23.4 13Z" fill="#B6D167"/><path d="M5.0 27.0L6.0 28.0M5.0 21.9L11.1 28.0M5.0 16.8L16.2 28.0M6.3 13.0L21.3 28.0M6.3 13.0L5.0 14.3M11.4 13.0L26.4 28.0M11.4 13.0L5.0 19.4M16.5 13.0L27.0 23.5M16.5 13.0L5.0 24.5M21.6 13.0L27.0 18.4M21.6 13.0L6.6 28.0M26.7 13.0L11.7 28.0M27.0 17.8L16.8 28.0M27.0 22.9L21.9 28.0" stroke="#1F3B26" stroke-width="1.25"/></svg>';
   }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-lang]');
     if (b) { gantiBahasa(b.getAttribute('data-lang')); return; }
     if (ev.target.closest('[data-buka-cari]')) { Cari.buka(); return; }
+    if (ev.target.closest('[data-tema]')) { gantiTema(); return; }
     if (ev.target.closest('[data-tutup-spanduk]')) { simpan.set('klm-spanduk', '1'); $('#spanduk').hidden = true; return; }
     var c = ev.target.closest('[data-salin]');
     if (c) { salin(c.getAttribute('data-salin'), c.getAttribute('data-ok') || t('disalin')); }
@@ -655,6 +676,20 @@
     var tag = (ev.target.tagName || '').toLowerCase();
     if ((ev.key === '/' && !/input|textarea|select/.test(tag)) || ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k')) { ev.preventDefault(); Cari.buka(); }
   });
+  /* light/dark switch: the choice is saved; without one the system (or the host page) decides */
+  function temaGelap() {
+    var a = document.documentElement.getAttribute('data-theme');
+    if (a === 'dark' || a === 'light') return a === 'dark';
+    try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
+  }
+  function gantiTema() {
+    var baru = temaGelap() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', baru);
+    simpan.set('klm-tema', baru);
+    var b = $('[data-tema]');
+    if (b) { b.innerHTML = baru === 'dark' ? IK.matahari : IK.bulan; b.setAttribute('aria-label', t(baru === 'dark' ? 'tema.keTerang' : 'tema.keGelap')); b.title = b.getAttribute('aria-label'); }
+    warnaiPetaUlang();
+  }
   function gantiBahasa(l) {
     if (l !== 'id' && l !== 'en') return;
     lang = l; simpan.set('klm-bahasa', l);
@@ -1378,23 +1413,31 @@
   }
 
   try {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-      if (Peta.mode === 'leaflet' && Peta.bingkai) { var s = Peta.sel, b = Peta.bingkai; Peta.pasang(b); aturFilter(filterKat, false); Peta.pilih(s); }
-    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', warnaiPetaUlang);
   } catch (e) { /* older browsers: map keeps its colours until reload */ }
+
+  // the map reads its colours from CSS when drawn, so redraw it when the theme changes
+  function warnaiPetaUlang() {
+    if (Peta.mode === 'leaflet' && Peta.bingkai) { var s = Peta.sel, b = Peta.bingkai; Peta.pasang(b); aturFilter(filterKat, false); Peta.pilih(s); }
+  }
 
   /* ---------- pustaka */
   var filterTanaman = { q: '', keg: '', bag: '', pakai: '', urut: 'buku' };
   function hPustaka(tab, r) {
     if (tab === 'buku' && r && r.buku) return hPembacaBuku(cariBuku(r.buku));
     var n = { tanaman: TANAMAN.length, pengetahuan: BAB.length, kamus: KAMUS.length, kisah: ARTIKEL.length, buku: BUKU.length };
+    // five doors into the library, each with its own colour, so the smaller sections are as easy to find as the plants
+    var ikon = { tanaman: S24 + '<path d="M5 19c0-8.5 5.5-14 14-14 0 8.5-5.5 14-14 14z"/><path d="M5 19l8.5-8.5"/></svg>', pengetahuan: IK.buku, kamus: IK.istilah, kisah: IK.koran, buku: IK.unduh };
     var tabs = ['tanaman', 'pengetahuan', 'kamus', 'kisah', 'buku'].map(function (x) {
-      return '<a href="#' + x + '"' + (x === tab ? ' aria-current="page"' : '') + '>' + esc(t('tab.' + x)) + '<span class="n">' + n[x] + '</span></a>';
+      return '<a class="pintu pintu-' + x + '" href="#' + x + '"' + (x === tab ? ' aria-current="page"' : '') + '>' +
+        '<span class="pintu-ikon" aria-hidden="true">' + ikon[x] + '</span>' +
+        '<span class="pintu-teks"><b>' + esc(t('tab.' + x)) + '</b><span>' + esc(t('hub.' + x)) + '</span></span>' +
+        '<span class="pintu-n"><b class="tnum">' + n[x] + '</b> ' + esc(t('satuan.' + x)) + '</span></a>';
     }).join('');
     var isi = tab === 'tanaman' ? hTabTanaman() : tab === 'pengetahuan' ? hTabPengetahuan() : tab === 'kamus' ? hTabKamus() : tab === 'buku' ? hTabBuku() : hTabKisah();
     return kepalaHalaman('kepala-pustaka', t('pustaka.label'), t('pustaka.judul'), t('pustaka.sub'),
-        deretAngka([[TANAMAN.length, t('hero.angkaTanaman')], [BAB.length, t('angka.bab')], [KAMUS.length, t('angka.istilah')], [BUKU.length, t('angka.buku')]])) +
-      '<div class="wrap"><nav class="tab-pustaka" aria-label="' + esc(t('pustaka.judul')) + '">' + tabs + '</nav>' + isi +
+        '<nav class="pintu-pustaka" aria-label="' + esc(t('pustaka.judul')) + '">' + tabs + '</nav>') +
+      '<div class="wrap" id="isi-pustaka">' + isi +
       '<p class="muted" style="margin-top:36px;font-size:.88rem;max-width:72ch">' + esc(t('pustaka.milik')) + '</p></div>';
   }
   function hTabTanaman() {
@@ -1402,17 +1445,20 @@
     var bags = ['daun', 'akar', 'batang', 'kayu', 'kulit-kayu', 'buah', 'getah', 'pati', 'pucuk', 'seluruh'];
     var pakais = ['minum', 'luar', 'makan'];
     var hit = function (k) { return TANAMAN.filter(function (p) { return p.kegunaan.indexOf(k) > -1; }).length; };
-    return '<div class="alat">' +
+    var opsi = function (id, label, kosong, daftar, kini, awalan) {
+      return '<label class="pilih-label"><span>' + esc(label) + '</span><select class="pilih" id="' + id + '">' + (kosong ? '<option value="">' + esc(kosong) + '</option>' : '') +
+        daftar.map(function (b) { return '<option value="' + b + '"' + (kini === b ? ' selected' : '') + '>' + esc(t(awalan + b)) + '</option>'; }).join('') + '</select></label>';
+    };
+    return '<div class="alat alat-tanaman">' +
       '<div class="alat-baris"><div class="kolom-cari">' + IK.cari + '<input type="search" id="q-tanaman" value="' + esc(filterTanaman.q) + '" placeholder="' + esc(t('tanaman.cari')) + '" aria-label="' + esc(t('tanaman.cari')) + '"></div>' +
-      '<select class="pilih" id="f-bagian" aria-label="' + esc(t('filter.labelBagian')) + '"><option value="">' + esc(t('filter.bagian')) + '</option>' + bags.map(function (b) { return '<option value="' + b + '"' + (filterTanaman.bag === b ? ' selected' : '') + '>' + esc(t('bag.' + b)) + '</option>'; }).join('') + '</select>' +
-      '<select class="pilih" id="f-pakai" aria-label="' + esc(t('filter.labelPakai')) + '"><option value="">' + esc(t('filter.pakai')) + '</option>' + pakais.map(function (b) { return '<option value="' + b + '"' + (filterTanaman.pakai === b ? ' selected' : '') + '>' + esc(t('pakai.' + b)) + '</option>'; }).join('') + '</select>' +
-      '<select class="pilih" id="f-urut" aria-label="' + esc(t('filter.labelUrut')) + '"><option value="buku">' + esc(t('urut.buku')) + '</option><option value="az"' + (filterTanaman.urut === 'az' ? ' selected' : '') + '>' + esc(t('urut.az')) + '</option></select></div>' +
-      '<div class="chips" role="group" aria-label="' + esc(t('filter.semua')) + '"><button class="chip" type="button" data-keg="" aria-pressed="' + (!filterTanaman.keg) + '">' + esc(t('filter.semua')) + '</button>' +
-      kegs.map(function (k) { return '<button class="chip" type="button" data-keg="' + k + '" aria-pressed="' + (filterTanaman.keg === k) + '">' + esc(t('keg.' + k)) + ' <span class="n">' + hit(k) + '</span></button>'; }).join('') + '</div>' +
-      '<div class="peringatan" role="note">' + IK.awas + '<p>' + esc(t('tanaman.peringatan')) + '</p></div>' +
-      '<details class="lipat"><summary>' + esc(t('tanaman.tentang')) + '</summary><div class="dalam prosa" style="font-size:1rem">' + blokHTML(KLM.pengantarKatalog || []) + '</div></details>' +
-      '<div class="hitung" id="hitung-tanaman" aria-live="polite"></div></div>' +
-      '<div class="grid-herbarium" id="grid-tanaman"></div>';
+      opsi('f-bagian', t('filter.labelBagian'), t('filter.bagian'), bags, filterTanaman.bag, 'bag.') +
+      opsi('f-pakai', t('filter.labelPakai'), t('filter.pakai'), pakais, filterTanaman.pakai, 'pakai.') + '</div>' +
+      '<div class="chips-bingkai"><span class="chips-label" id="label-keg">' + esc(t('filter.kegunaan')) + '</span><div class="chips" role="group" aria-labelledby="label-keg"><button class="chip" type="button" data-keg="" aria-pressed="' + (!filterTanaman.keg) + '">' + esc(t('filter.semua')) + '</button>' +
+      kegs.map(function (k) { return '<button class="chip" type="button" data-keg="' + k + '" aria-pressed="' + (filterTanaman.keg === k) + '">' + esc(t('keg.' + k)) + ' <span class="n">' + hit(k) + '</span></button>'; }).join('') + '</div></div>' +
+      '<div class="hasil-baris"><div class="hitung" id="hitung-tanaman" aria-live="polite"></div>' + opsi('f-urut', t('filter.labelUrut'), '', ['buku', 'az'], filterTanaman.urut, 'urut.') + '</div>' +
+      '<div class="peringatan" role="note">' + IK.awas + '<p>' + esc(t('tanaman.peringatan')) + '</p></div></div>' +
+      '<div class="grid-herbarium" id="grid-tanaman"></div>' +
+      '<details class="lipat" style="margin-top:28px"><summary>' + esc(t('tanaman.tentang')) + '</summary><div class="dalam prosa" style="font-size:1rem">' + blokHTML(KLM.pengantarKatalog || []) + '</div></details>';
   }
   function saringTanaman() {
     var f = filterTanaman, daftar;
@@ -1782,8 +1828,6 @@
   }
   function ikatPustaka(tab, r) {
     if (tab === 'buku' && r && r.buku) { Buku.pasang(r); return; }
-    var nav = $('.tab-pustaka'), akt = nav && $('[aria-current]', nav);
-    if (akt && akt.offsetLeft + akt.offsetWidth > nav.clientWidth) nav.scrollLeft = akt.offsetLeft - 16;
     if (tab === 'tanaman') {
       gambarTanaman();
       var q = $('#q-tanaman'), timer;
@@ -2010,7 +2054,10 @@
       '</div></section>' +
       '</div>' + hSaudara('di-tentang') + '<div class="wrap">' +
       '<section class="bagian"><div class="kepala-bagian"><h2>' + esc(t('tentang.pendukung')) + '</h2></div><div class="logo-pendukung">' +
-      (KLM.pendukung || []).map(function (p) { return '<figure><img' + (p.logoGelap ? ' class="logo-terang"' : '') + ' src="' + esc(p.logo) + '" alt="" loading="lazy">' + (p.logoGelap ? '<img class="logo-gelap" src="' + esc(p.logoGelap) + '" alt="" loading="lazy">' : '') + '<figcaption>' + esc(p.nama) + '</figcaption></figure>'; }).join('') + '</div></section></div>';
+      (KLM.pendukung || []).map(function (p) {
+        var isi = '<img' + (p.logoGelap ? ' class="logo-terang"' : '') + ' src="' + esc(p.logo) + '" alt="" loading="lazy">' + (p.logoGelap ? '<img class="logo-gelap" src="' + esc(p.logoGelap) + '" alt="" loading="lazy">' : '') + '<figcaption>' + esc(p.nama) + '</figcaption>';
+        return p.url ? '<a class="pendukung" href="' + esc(p.url) + '" target="_blank" rel="noopener"><figure>' + isi + '</figure><span class="sr-only"> ' + esc(t('saudara.baruTab')) + '</span></a>' : '<figure>' + isi + '</figure>';
+      }).join('') + '</div></section></div>';
   }
 
   /* thank-you panel: the host villages drawn as one line from west to east, like the river on the map */

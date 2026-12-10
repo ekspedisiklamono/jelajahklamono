@@ -1,7 +1,12 @@
 # Builds index.html (deployable website) and _pratinjau/index.html (Claude artifact preview)
 import os, base64, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FAV = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3B26'/%3E%3Cpath d='M5 16L16 5l11 11-11 11z' fill='none' stroke='%23B6D167' stroke-width='1.6'/%3E%3Cpath d='M10.5 10.5l11 11M21.5 10.5l-11 11' stroke='%23B6D167' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23B6D167'/%3E%3C/svg%3E"
+import re as _re, urllib.parse as _up
+# favicon = the logo drawn by app.js (logoSVG), so the two never drift apart
+_logo = _re.search(r"function logoSVG\(\) \{[\s\S]*?return '([^']*)';", open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets/js/app.js')).read()).group(1)
+FAV = "data:image/svg+xml," + _up.quote(_logo.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1).replace(' aria-hidden="true"', ''), safe=" =:/'\",.-")
+# apply a saved light/dark choice before the first paint
+TEMA = "<script>try{var t=localStorage.getItem('klm-tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>"
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">'
 BODY = '''<div id="spanduk" class="spanduk-bahasa" hidden></div>
 <header id="kepala" class="kepala"></header>
@@ -54,6 +59,7 @@ site = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{TEMA}
 <title>{JUDUL}</title>
 <meta name="description" content="{DESC_SEO}">
 <meta name="theme-color" content="#1F3B26">
@@ -100,6 +106,7 @@ art = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{TEMA}
 <title>Klamono</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 {FONTS}

@@ -560,10 +560,11 @@ KLM.terimaKasih = {
 };
 
 /* Logo pendukung (file di folder assets/img/logo/).
-   logoGelap (opsional): versi logo untuk mode gelap, mis. bila tulisannya hitam. */
+   logoGelap (opsional): versi logo untuk mode gelap, mis. bila tulisannya hitam.
+   url (opsional): website pendukung; logonya jadi tautan yang membuka tab baru. */
 KLM.pendukung = [
-  { nama: 'Kementerian Transmigrasi Republik Indonesia', logo: 'assets/img/logo/kementerian-transmigrasi.png' },
-  { nama: 'Universitas Brawijaya', logo: 'assets/img/logo/universitas-brawijaya.png' },
-  { nama: 'PERINTIS', logo: 'assets/img/logo/perintis.png', logoGelap: 'assets/img/logo/perintis-gelap.png' },
-  { nama: 'Center for Culture and Frontier Studies Universitas Brawijaya', logo: 'assets/img/logo/ccfs-ub.png', logoGelap: 'assets/img/logo/ccfs-ub-gelap.png' }
+  { nama: 'Kementerian Transmigrasi Republik Indonesia', logo: 'assets/img/logo/kementerian-transmigrasi.png', url: 'https://www.transmigrasi.go.id' },
+  { nama: 'Universitas Brawijaya', logo: 'assets/img/logo/universitas-brawijaya.png', url: 'https://www.ub.ac.id/id/' },
+  { nama: 'PERINTIS', logo: 'assets/img/logo/perintis.png', logoGelap: 'assets/img/logo/perintis-gelap.png', url: 'https://ccfs.ub.ac.id/tentang-perintis/' },
+  { nama: 'Center for Culture and Frontier Studies Universitas Brawijaya', logo: 'assets/img/logo/ccfs-ub.png', logoGelap: 'assets/img/logo/ccfs-ub-gelap.png', url: 'https://ccfs.ub.ac.id' }
 ];

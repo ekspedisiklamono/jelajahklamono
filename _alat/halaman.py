@@ -28,6 +28,9 @@ BUKU = {b['id']: b for b in KLM['buku']}
 SAUDARA = [x for x in KLM.get('situsSaudara', []) if x.get('url')]
 
 e = lambda s: html.escape(str(s or ''), quote=True)
+import urllib.parse
+FAV = 'data:image/svg+xml,' + urllib.parse.quote(LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1).replace(' aria-hidden="true"', ''), safe=" =:/'\",.-")
+TEMA = "<script>try{var t=localStorage.getItem('klm-tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>"
 
 
 def L(o):
@@ -91,6 +94,7 @@ def halaman(path, judul, desk, isi, *, gambar_og=None, jenis='article', jsonld='
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{TEMA}
 <title>{e(judul)}</title>
 <meta name="description" content="{e(desk)}">
 <link rel="canonical" href="{URL}{path}">
@@ -104,7 +108,7 @@ def halaman(path, judul, desk, isi, *, gambar_og=None, jenis='article', jsonld='
 <meta property="og:description" content="{e(desk)}">
 <meta property="og:image" content="{e(gambar_og or gambar(None))}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3B26'/%3E%3Cpath d='M5 16L16 5l11 11-11 11z' fill='none' stroke='%23B6D167' stroke-width='1.6'/%3E%3Cpath d='M10.5 10.5l11 11M21.5 10.5l-11 11' stroke='%23B6D167' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23B6D167'/%3E%3C/svg%3E">
+<link rel="icon" href="{FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/gaya.css?v={CSSV}">
