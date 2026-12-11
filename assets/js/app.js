@@ -612,7 +612,7 @@
     var kepala = $('#kepala');
     kepala.innerHTML =
       '<div class="wrap">' +
-      '<a class="merek" href="#beranda" aria-label="' + esc(t('merek.nama')) + ', ' + esc(t('nav.beranda')) + '">' + logoSVG() + '<span><b>' + esc(t('merek.nama')) + '</b><small>' + esc(t('merek.sub')) + '</small></span></a>' +
+      '<a class="merek" href="#beranda">' + logoSVG() + '<span><b>' + esc(t('merek.nama')) + '</b><small>' + esc(t('merek.sub')) + '</small></span></a>' +
       '<nav class="nav-atas" aria-label="Menu">' +
       '<a href="#beranda" data-nav="beranda">' + esc(t('nav.beranda')) + '</a>' +
       '<a href="#jelajah" data-nav="jelajah">' + esc(t('nav.jelajahPanjang')) + '</a>' +
@@ -1424,7 +1424,7 @@
       return '<g class="simpul' + (u ? ' unggul' : '') + '" data-id="' + esc(e.id) + '" data-kat="' + esc(e.kategori) + '" data-x="' + q[0].toFixed(1) + '" data-y="' + q[1].toFixed(1) + '" tabindex="0" role="link" aria-label="' + esc(L(e.judul) + ', Kampung ' + e.kampung) + '">' +
         '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + r + '" fill="' + (u ? '#B6D167' : warnaKat(e.kategori)) + '"/></g>';
     }).join('');
-    return '<svg viewBox="0 0 ' + Wd + ' ' + Hd + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(t('peta.label')) + '"><rect class="darat" width="' + Wd + '" height="' + Hd + '"/>' +
+    return '<svg viewBox="0 0 ' + Wd + ' ' + Hd + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="' + esc(t('peta.label')) + '"><rect class="darat" width="' + Wd + '" height="' + Hd + '"/>' +
       '<g class="mukim">' + mukim + '</g><g class="garis">' + garis + '</g>' + label + simpul + '</svg>';
   }
   function kartuPetaHTML(e) {

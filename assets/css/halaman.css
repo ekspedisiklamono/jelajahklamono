@@ -13,7 +13,7 @@
 .hal-merek { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); margin-right: auto; }
 .hal-merek svg { width: 30px; height: 30px; flex: none; }
 .hal-merek b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.05; }
-.hal-merek small { display: block; font-size: .72rem; color: var(--ink-2); line-height: 1.2; margin-top: 2px; }
+.hal-merek small { display: block; font-size: .75rem; color: var(--ink-2); line-height: 1.2; margin-top: 2px; }
 .hal-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 -6px; max-width: calc(100% + 12px); }
 .hal-nav::-webkit-scrollbar { display: none; }
 .hal-nav a { flex: none; text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: .9rem; padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
@@ -27,7 +27,7 @@ main.hal-utama { flex: 1; padding-top: 18px; padding-bottom: 64px !important; }
 /* breadcrumb */
 .hal-remah ol { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; font-size: .84rem; color: var(--ink-2); }
 .hal-remah li:not(:last-child)::after { content: "/"; margin-left: 4px; opacity: .55; }
-.hal-remah a { color: var(--ink-2); text-decoration: none; }
+.hal-remah a { display: inline-block; padding-block: .25rem; color: var(--ink-2); text-decoration: none; }
 .hal-remah a:hover { color: var(--ink); text-decoration: underline; }
 .hal-remah [aria-current] { color: var(--ink); font-weight: 600; }
 
@@ -66,13 +66,13 @@ main.hal-utama { flex: 1; padding-top: 18px; padding-bottom: 64px !important; }
 
 .hal-nama { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; }
 .hal-nama div { min-width: 0; }
-.hal-nama dt, .hal-fakta dt { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.hal-nama dt, .hal-fakta dt { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .hal-nama dd { margin: 2px 0 0; font-weight: 600; }
 .hal-fakta { display: grid; gap: 14px; margin: 24px 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 @media (min-width: 600px) { .hal-fakta { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
 .hal-fakta dd { margin: 4px 0 0; }
 .baris-tag { display: flex; flex-wrap: wrap; gap: 6px; }
-.hal a.tag { text-decoration: none; }
+.hal a.tag { text-decoration: none; padding-block: 3px; }
 .hal a.tag:hover { color: var(--ink); }
 .hal-angka { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 22px 0 0; }
 .hal-angka dt { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: -.02em; }
@@ -124,7 +124,7 @@ main.hal-utama { flex: 1; padding-top: 18px; padding-bottom: 64px !important; }
 .hal-istilah > div:target { background: color-mix(in srgb, var(--daun) 22%, transparent); }
 .hal-istilah dt { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
 .hal-istilah dd { margin: 4px 0 0; font-family: var(--font-read); line-height: 1.6; }
-.hal-istilah dd a { font-family: var(--font-ui); font-size: .85rem; font-weight: 600; margin-left: 4px; }
+.hal-istilah dd a { font-family: var(--font-ui); font-size: .85rem; font-weight: 600; margin-left: 4px; padding-block: .3rem; }
 .hal-kartu-isi { margin-top: 32px; padding: 6px 20px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .hal-kartu-isi h2 { margin-top: 16px; }
 
@@ -133,7 +133,7 @@ main.hal-utama { flex: 1; padding-top: 18px; padding-bottom: 64px !important; }
 .hal-sebelah a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--ink); min-width: 0; }
 .hal-sebelah a:hover { border-color: var(--accent-ink); }
 .hal-sebelah a[rel="next"] { text-align: right; grid-column: 2; }
-.hal-sebelah small { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.hal-sebelah small { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .hal-sebelah b { display: block; font-family: var(--font-display); margin-top: 2px; overflow-wrap: anywhere; }
 
 /* footer */
@@ -141,11 +141,12 @@ main.hal-utama { flex: 1; padding-top: 18px; padding-bottom: 64px !important; }
 .hal-kaki .hal-wrap { display: grid; gap: 28px; }
 @media (min-width: 760px) { .hal-kaki .hal-wrap { grid-template-columns: 1.4fr 1fr 1fr; } }
 .hal-kaki a { color: var(--band-ink); }
+.hal-kaki li a { display: inline-block; padding-block: .15rem; }
 .hal-kaki p { line-height: 1.6; }
 .hal-kaki ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .hal-kaki .tombol { margin-top: 16px; background: var(--daun); color: #14281A; }
 .hal-kaki-merek { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; margin-bottom: 8px !important; }
-.hal-kaki-judul { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--band-soft); margin-bottom: 10px !important; }
+.hal-kaki-judul { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--band-soft); margin-bottom: 10px !important; }
 .hal-hak { grid-column: 1 / -1; font-size: .8rem; color: var(--band-soft); border-top: 1px solid color-mix(in srgb, var(--band-ink) 18%, transparent); padding-top: 18px; }
 @media (max-width: 859px) { .hal-tanaman .hal-foto img, .hal-tanaman .hal-foto .hal-foto-kosong { aspect-ratio: 4 / 3; } }
 .hal-kaki-saudara { margin-top: 22px !important; }
