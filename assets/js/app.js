@@ -520,7 +520,7 @@
     tutup: function () {
       if (!this.el) return;
       var el = this.el;
-      if (el.classList.contains('cari') && !geraknyaDikurangi()) { el.classList.add('keluar'); setTimeout(function () { el.remove(); }, 190); } else el.remove();
+      if (el.classList.contains('cari') && !geraknyaDikurangi()) { el.classList.add('keluar'); setTimeout(function () { el.remove(); }, 220); } else el.remove(); // 220ms = --gerak-sedang + jeda
       this.el = null; this.onClose = null; this.jenis = '';
       document.documentElement.style.overflow = '';
       if (this.lastFocus && this.lastFocus.focus && document.contains(this.lastFocus)) this.lastFocus.focus({ preventScroll: true });
