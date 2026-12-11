@@ -63,7 +63,7 @@ def tgl(s):
 
 
 def gambar(p):
-    return URL + '/' + p.lstrip('/') if p else URL + '/assets/img/foto/koba-koba-warga.jpg'
+    return URL + '/' + p.lstrip('/') if p else URL + '/assets/img/og-jelajah-klamono.jpg'
 
 
 def ld(*objek):
@@ -96,12 +96,39 @@ def tanggal_ubah(kunci, isi_bytes):
     return LASTMOD[kunci][1]
 
 
+_UKURAN = {}
+def ukuran(src):
+    """(lebar, tinggi) gambar lokal; None bila bukan file situs."""
+    src = src.split('?')[0].replace(URL, '').lstrip('/')
+    if src not in _UKURAN:
+        try:
+            from PIL import Image
+            with Image.open(os.path.join(R, src)) as im: _UKURAN[src] = im.size
+        except Exception:
+            _UKURAN[src] = None
+    return _UKURAN[src]
+
+
+def rapikan_img(isi):
+    """width/height (cegah tata letak melompat), gambar pertama diprioritaskan, sisanya lazy."""
+    n = [0]
+    def satu(m):
+        tag = m.group(0); n[0] += 1
+        uk = ukuran(m.group(1))
+        if uk and ' width=' not in tag: tag = tag.replace('<img ', f'<img width="{uk[0]}" height="{uk[1]}" ', 1)
+        if 'loading=' not in tag: tag = tag.replace('<img ', '<img fetchpriority="high" ' if n[0] == 1 else '<img loading="lazy" ', 1)
+        return tag
+    return re.sub(r'<img [^>]*src="(/[^"]+)"[^>]*>', satu, isi)
+
+
 def halaman(path, judul, desk, isi, *, gambar_og=None, jenis='article', jsonld='', aktif='', berkas=None, robots='index, follow, max-image-preview:large'):
     global CSSV
     if CSSV is None:
         import hashlib
         CSSV = hashlib.sha1(open(os.path.join(R, 'assets/css/gaya.css'), 'rb').read() + open(os.path.join(R, 'assets/css/halaman.css'), 'rb').read()).hexdigest()[:8]
     nav = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h == aktif else '') + f'>{e(n)}</a>' for h, n in NAV)
+    isi = rapikan_img(isi)
+    og = gambar_og or gambar(None); uk = ukuran(og)
     doc = f'''<!doctype html>
 <html lang="id">
 <head>
@@ -119,10 +146,11 @@ def halaman(path, judul, desk, isi, *, gambar_og=None, jenis='article', jsonld='
 <meta property="og:url" content="{URL}{path}">
 <meta property="og:title" content="{e(judul)}">
 <meta property="og:description" content="{e(desk)}">
-<meta property="og:image" content="{e(gambar_og or gambar(None))}">
+<meta property="og:image" content="{e(og)}">
+{f'<meta property="og:image:width" content="{uk[0]}"><meta property="og:image:height" content="{uk[1]}">' if uk else ''}
 <meta property="og:image:alt" content="{e(judul)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{e(gambar_og or gambar(None))}">
+<meta name="twitter:image" content="{e(og)}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -208,6 +236,7 @@ def buat_tanaman():
         path = f'/tanaman/{p["id"]}/'
         latin = p.get('latin') or ''
         judul_seo = f'{p["nama"]}' + (f' ({latin})' if latin else '') + ': Tanaman Obat Suku Moi di Klamono'
+        if len(judul_seo) > 65: judul_seo = f'{p["nama"]}: Tanaman Obat Suku Moi di Klamono'  # Google memotong ±60 karakter; nama Latin tetap di h1 & deskripsi
         desk = potong(f'{p["nama"]}' + (f', dalam bahasa Moi disebut {p["moi"]}' if p.get('moi') else '') + f'. {L(p["ringkas"])} Pengetahuan lokal Suku Moi, Klamono, Papua Barat Daya.')
         h_remah, j_remah = remah(('Tanaman obat', '/tanaman/'), (p['nama'], None))
         nama = [('Nama Moi', p.get('moi')), ('Nama lain', p.get('alias')), ('Nama setempat', p.get('lokal'))]
@@ -271,7 +300,7 @@ def buat_tanaman():
     koleksi = {'@type': 'CollectionPage', '@id': URL + '/tanaman/#koleksi', 'name': 'Tanaman Obat Suku Moi di Klamono', 'inLanguage': 'id', 'isPartOf': SITUS,
                'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(TANAMAN), 'itemListElement': [
                    {'@type': 'ListItem', 'position': j + 1, 'url': f'{URL}/tanaman/{p["id"]}/', 'name': p['nama']} for j, p in enumerate(TANAMAN)]}}
-    urls.insert(0, halaman('/tanaman/', '34 Tanaman Obat Suku Moi di Klamono, Papua: Nama, Khasiat & Cara Olah',
+    urls.insert(0, halaman('/tanaman/', '34 Tanaman Obat Suku Moi di Klamono: Nama, Khasiat & Cara Olah',
                            'Katalog 34 tanaman obat Suku Moi di Klamono, Sorong, Papua Barat Daya: nama Moi dan latin, khasiat, bagian yang dipakai, dan cara pengolahannya.',
                            isi, jenis='website', jsonld=ld(koleksi, j_remah), aktif='/tanaman/'))
     return urls

@@ -28,7 +28,7 @@ import json, subprocess, datetime
 URL = 'https://jelajahklamono.com/'
 JUDUL = 'Jelajah Klamono — Wisata & Tanaman Obat Suku Moi di Sorong'
 DESC_SEO = 'Wisata kampung di Klamono, Sorong, Papua Barat Daya: trekking Hutan Klawosom, tokok sagu, tari Moi, dan pustaka 34 tanaman obat Suku Moi.'
-GAMBAR = URL + 'assets/img/foto/koba-koba-warga.jpg'
+GAMBAR = URL + 'assets/img/og-jelajah-klamono.jpg'  # 1200x630, dibuat _alat/og.py
 _data = json.loads(subprocess.run(['node', '-e', 'global.window=global;window.KLM={};require(process.argv[1]+"/pengaturan.js");console.log(JSON.stringify({p:KLM.pengalaman,s:KLM.pengaturan}))', R],
                                   capture_output=True, text=True, check=True).stdout)
 _atraksi = [{'@type': 'TouristAttraction', 'name': e['judul']['id'] if isinstance(e['judul'], dict) else e['judul'],
@@ -67,6 +67,9 @@ site = f'''<!doctype html>
 <meta property="og:title" content="{JUDUL}">
 <meta property="og:description" content="{DESC_SEO}">
 <meta property="og:image" content="{GAMBAR}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jelajah Klamono: wisata kampung dan tanaman obat Suku Moi di Distrik Klamono, Sorong">
+<meta name="twitter:image" content="{GAMBAR}">
 {SEO}
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -75,6 +78,7 @@ site = f'''<!doctype html>
 {FONTS}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="assets/css/gaya.css">
+<link rel="preload" as="image" href="assets/img/foto/koba-koba-warga.jpg" fetchpriority="high">
 </head>
 <body>
 {BODY}
