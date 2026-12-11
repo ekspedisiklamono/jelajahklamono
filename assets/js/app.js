@@ -54,7 +54,7 @@
       'nav.beranda': 'Beranda', 'nav.jelajah': 'Jelajah', 'nav.pustaka': 'Pustaka', 'nav.tentang': 'Tentang',
       'nav.jelajahPanjang': 'Jelajah & pesan', 'nav.tentangPanjang': 'Tentang kami',
       'merek.nama': 'Jelajah Klamono', 'merek.sub': 'Jejaring wisata & pustaka Moi', 'lewati': 'Lewati ke isi',
-      'cari': 'Cari', 'cari.ph': 'Cari tanaman, istilah, kisah, atau kampung', 'cari.tutup': 'Tutup pencarian',
+      'cari': 'Cari', 'cari.ph': 'Cari tanaman, istilah, kisah, atau kampung', 'cari.tutup': 'Tutup pencarian', 'cari.hapus': 'Hapus',
       'cari.kosong': 'Tidak ada hasil untuk “{q}”.', 'cari.kosongSaran': 'Coba kata lain, misalnya nama tanaman dalam bahasa Moi atau keluhan seperti “luka”.',
       'cari.coba': 'Coba cari', 'cari.navigasi': '↑ ↓ pilih', 'cari.enter': 'Enter buka', 'cari.esc': 'Esc tutup',
       'tipe.semua': 'Semua', 'tipe.tanaman': 'Tanaman obat', 'tipe.bab': 'Pengetahuan lokal', 'tipe.istilah': 'Istilah', 'tipe.artikel': 'Kisah & berita', 'tipe.pengalaman': 'Pengalaman',
@@ -171,7 +171,7 @@
       'nav.beranda': 'Home', 'nav.jelajah': 'Explore', 'nav.pustaka': 'Library', 'nav.tentang': 'About',
       'nav.jelajahPanjang': 'Explore & book', 'nav.tentangPanjang': 'About us',
       'merek.nama': 'Explore Klamono', 'merek.sub': 'Village tourism & Moi library', 'lewati': 'Skip to content',
-      'cari': 'Search', 'cari.ph': 'Search plants, terms, stories or villages', 'cari.tutup': 'Close search',
+      'cari': 'Search', 'cari.ph': 'Search plants, terms, stories or villages', 'cari.tutup': 'Close search', 'cari.hapus': 'Clear',
       'cari.kosong': 'No results for “{q}”.', 'cari.kosongSaran': 'Try another word, such as a plant’s Moi name or a complaint like “wound”.',
       'cari.coba': 'Try searching', 'cari.navigasi': '↑ ↓ select', 'cari.enter': 'Enter open', 'cari.esc': 'Esc close',
       'tipe.semua': 'All', 'tipe.tanaman': 'Medicinal plants', 'tipe.bab': 'Local knowledge', 'tipe.istilah': 'Terms', 'tipe.artikel': 'Stories & news', 'tipe.pengalaman': 'Experiences',
@@ -519,7 +519,9 @@
     minta: function () { if (this.onClose) this.onClose(); else this.tutup(); },
     tutup: function () {
       if (!this.el) return;
-      this.el.remove(); this.el = null; this.onClose = null; this.jenis = '';
+      var el = this.el;
+      if (el.classList.contains('cari') && !geraknyaDikurangi()) { el.classList.add('keluar'); setTimeout(function () { el.remove(); }, 190); } else el.remove();
+      this.el = null; this.onClose = null; this.jenis = '';
       document.documentElement.style.overflow = '';
       if (this.lastFocus && this.lastFocus.focus && document.contains(this.lastFocus)) this.lastFocus.focus({ preventScroll: true });
     }
@@ -582,6 +584,9 @@
         // moving between library sections keeps the section doors at the top instead of jumping back to the title
         var pintu = ruteSebelum && ruteSebelum.page === 'pustaka' && r.page === 'pustaka' && !r.buku && !ruteSebelum.buku && $('.pintu-pustaka');
         window.scrollTo(0, pintu ? Math.max(0, pintu.getBoundingClientRect().top + window.scrollY - $('#kepala').offsetHeight - 12) : 0);
+        // screen readers hear the new page: move focus to its title after an in-site navigation (not on first load)
+        var h1 = navDalam > 0 && !r.modal && !r.pesan && $('#isi h1');
+        if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
       }
     }
     // modals
@@ -609,6 +614,8 @@
   }
   function renderChrome() {
     document.documentElement.lang = lang;
+    var lw = $('#lewati') || document.body.insertBefore(Object.assign(document.createElement('a'), { id: 'lewati', className: 'lewati', href: '#isi' }), document.body.firstChild);
+    lw.textContent = t('lewati');
     var kepala = $('#kepala');
     kepala.innerHTML =
       '<div class="wrap">' +
@@ -667,6 +674,7 @@
     if (b) { gantiBahasa(b.getAttribute('data-lang')); return; }
     if (ev.target.closest('[data-buka-cari]')) { Cari.buka(); return; }
     if (ev.target.closest('[data-tema]')) { gantiTema(); return; }
+    if (ev.target.closest('#lewati')) { ev.preventDefault(); $('#isi').focus(); return; }
     if (ev.target.closest('[data-tutup-spanduk]')) { simpan.set('klm-spanduk', '1'); $('#spanduk').hidden = true; return; }
     var c = ev.target.closest('[data-salin]');
     if (c) { salin(c.getAttribute('data-salin'), c.getAttribute('data-ok') || t('disalin')); }
@@ -866,7 +874,7 @@
     if (r.page === 'beranda') ikatBeranda();
     if (r.page === 'jelajah') ikatJelajah();
     if (r.page === 'pustaka') ikatPustaka(r.tab, r);
-    var judul = { beranda: 'Klamono', jelajah: t('jelajah.judul'), pustaka: t('pustaka.judul'), tentang: t('tentang.judul') }[r.page];
+    var judul = { beranda: 'Klamono', jelajah: t('nav.jelajahPanjang'), pustaka: t('pustaka.judul'), tentang: t('tentang.judul') }[r.page];
     document.title = r.page === 'beranda' ? t('judul.beranda') : judul + ' · Jelajah Klamono';
     animasiHalaman();
   }
@@ -1494,7 +1502,7 @@
       kegs.map(function (k) { return '<button class="chip" type="button" data-keg="' + k + '" aria-pressed="' + (filterTanaman.keg === k) + '">' + esc(t('keg.' + k)) + ' <span class="n">' + hit(k) + '</span></button>'; }).join('') + '</div></div>' +
       '<div class="hasil-baris"><div class="hitung" id="hitung-tanaman" aria-live="polite"></div>' + opsi('f-urut', t('filter.labelUrut'), '', ['buku', 'az'], filterTanaman.urut, 'urut.') + '</div>' +
       '<div class="peringatan" role="note">' + IK.awas + '<p>' + esc(t('tanaman.peringatan')) + '</p></div></div>' +
-      '<div class="grid-herbarium" id="grid-tanaman"></div>' +
+      '<h2 class="sr-only">' + esc(t('tab.tanaman')) + '</h2><div class="grid-herbarium" id="grid-tanaman"></div>' +
       '<details class="lipat" style="margin-top:28px"><summary>' + esc(t('tanaman.tentang')) + '</summary><div class="dalam prosa" style="font-size:1rem">' + blokHTML(KLM.pengantarKatalog || []) + '</div></details>';
   }
   function saringTanaman() {
@@ -2124,12 +2132,15 @@
       var tipe = ['semua', 'tanaman', 'bab', 'istilah', 'artikel', 'pengalaman'];
       var wadah = Lapis.buka('<div class="kotak-cari" role="dialog" aria-modal="true" aria-label="' + esc(t('cari')) + '">' +
         '<div class="atas">' + IK.cari + '<input type="search" id="q-global" value="' + esc(this.q) + '" placeholder="' + esc(t('cari.ph')) + '" aria-label="' + esc(t('cari')) + '" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="hasil-global">' +
+        '<button class="hapus-cari" type="button" data-hapus-cari>' + esc(t('cari.hapus')) + '</button>' +
         '<button class="tombol-ikon" type="button" data-tutup aria-label="' + esc(t('cari.tutup')) + '">' + IK.tutup + '</button></div>' +
         '<div class="filter" role="group">' + tipe.map(function (x) { return '<button class="chip" type="button" data-tipe="' + x + '" aria-pressed="' + (self.tipe === x) + '">' + esc(t('tipe.' + x)) + '</button>'; }).join('') + '</div>' +
         '<div class="hasil" id="hasil-global" role="listbox"></div>' +
         '<div class="kaki-cari"><span>' + esc(t('cari.navigasi')) + '</span><span>' + esc(t('cari.enter')) + '</span><span>' + esc(t('cari.esc')) + '</span></div></div>', '', { cari: true, jenis: 'cari', fokus: '#q-global' });
       var q = $('#q-global', wadah);
-      q.addEventListener('input', function () { self.q = q.value; self.pilih = 0; self.gambar(); });
+      var kotak = $('.kotak-cari', wadah);
+      q.addEventListener('input', function () { kotak.classList.add('mengetik'); self.q = q.value; self.pilih = 0; self.gambar(); });
+      $('[data-hapus-cari]', wadah).addEventListener('click', function () { q.value = self.q = ''; self.pilih = 0; kotak.classList.remove('mengetik'); self.gambar(); q.focus(); });
       q.addEventListener('keydown', function (ev) {
         var item = $$('#hasil-global a');
         if (ev.key === 'ArrowDown') { ev.preventDefault(); self.pilih = Math.min(item.length - 1, self.pilih + 1); self.sorot(); }
@@ -2138,7 +2149,7 @@
       });
       $$('[data-tipe]', wadah).forEach(function (b) {
         b.addEventListener('click', function () {
-          self.tipe = b.getAttribute('data-tipe'); self.pilih = 0;
+          self.tipe = b.getAttribute('data-tipe'); self.pilih = 0; kotak.classList.remove('mengetik');
           $$('[data-tipe]', wadah).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
           self.gambar(); q.focus();
         });
@@ -2344,13 +2355,13 @@
         if (!d.telepon) galat.telepon = t('err.wajib'); else if (d.telepon.replace(/\D/g, '').length < 8) galat.telepon = t('err.telp');
         if (!d.negara) galat.negara = t('err.wajib');
       } else if (this.langkah === 3) { if (!d.setuju) galat.setuju = t('err.setuju'); }
-      $$('.isian', wadah).forEach(function (x) { x.classList.remove('salah'); var s = $('.pesan-salah', x); if (s) s.remove(); });
+      $$('.isian', wadah).forEach(function (x) { x.classList.remove('salah'); var s = $('.pesan-salah', x); if (s) s.remove(); var i = $('input, select', x); if (i) { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); } });
       var pertama = null;
       Object.keys(galat).forEach(function (k) {
         var box = $('[data-isian="' + k + '"]', wadah); if (!box) return;
         box.classList.add('salah');
-        var s = document.createElement('span'); s.className = 'pesan-salah'; s.setAttribute('role', 'alert'); s.textContent = galat[k]; box.appendChild(s);
-        var inp = $('input, select', box); if (inp) inp.setAttribute('aria-invalid', 'true');
+        var s = document.createElement('span'); s.className = 'pesan-salah'; s.setAttribute('role', 'alert'); s.id = 'salah-' + k; s.textContent = galat[k]; box.appendChild(s);
+        var inp = $('input, select', box); if (inp) { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', s.id); }
         if (!pertama) pertama = inp;
       });
       if (pertama) pertama.focus();

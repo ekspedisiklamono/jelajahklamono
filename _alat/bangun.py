@@ -8,7 +8,7 @@ FAV = "data:image/svg+xml," + _up.quote(_logo.replace('<svg ', '<svg xmlns="http
 # apply a saved light/dark choice before the first paint
 TEMA = "<script>try{var t=localStorage.getItem('klm-tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>"
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">'
-BODY = '''<div id="spanduk" class="spanduk-bahasa" hidden></div>
+BODY = '''<div id="spanduk" class="spanduk-bahasa" role="region" aria-label="Bahasa / Language" hidden></div>
 <header id="kepala" class="kepala"></header>
 <main id="isi" tabindex="-1"><noscript><div class="wrap" style="padding:48px 16px"><h1>Klamono</h1><p>Website ini memerlukan JavaScript. Aktifkan JavaScript di browser Anda. / This website needs JavaScript.</p></div></noscript></main>
 <footer id="kaki" class="kaki"></footer>
